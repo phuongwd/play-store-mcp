@@ -822,14 +822,15 @@ class TestServerMain:
 
         calls: dict[str, Any] = {}
 
-        def fake_run_http(transport: str, host: str, port: int) -> None:
-            calls.update(transport=transport, host=host, port=port)
+        def fake_run_http(transport: str, host: str, port: int, app: Any = None) -> None:
+            calls.update(transport=transport, host=host, port=port, app=app)
 
         monkeypatch.setattr(server, "_run_http", fake_run_http)
         server.main(["--transport", "streamable-http", "--host", "192.168.1.10", "--port", "9999"])
         assert calls["transport"] == "streamable-http"
         assert calls["host"] == "192.168.1.10"
         assert calls["port"] == 9999
+        assert calls["app"] is server.mcp
 
     def test_get_subscription_status_tool(self, mock_client: MagicMock) -> None:
         """Test get_subscription_status tool."""

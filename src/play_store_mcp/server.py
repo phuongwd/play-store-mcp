@@ -3928,7 +3928,7 @@ def _is_wildcard_bind(host: str) -> bool:
         return False
 
 
-def _run_http(transport: str, host: str, port: int) -> None:
+def _run_http(transport: str, host: str, port: int, server: FastMCP | None = None) -> None:
     """Serve a network transport with DNS-rebinding (Host-header) protection.
 
     fastmcp v3 has no constructor-level transport security; we attach Starlette
@@ -3975,7 +3975,7 @@ def _run_http(transport: str, host: str, port: int) -> None:
         middleware.append(Middleware(TrustedHostMiddleware, allowed_hosts=allowed))
     # transport is constrained to the non-stdio argparse choices ("sse" /
     # "streamable-http"), both valid http_app transports; argparse types it as str.
-    app = mcp.http_app(transport=transport, middleware=middleware)  # type: ignore[arg-type]
+    app = (server or mcp).http_app(transport=transport, middleware=middleware)  # type: ignore[arg-type]
     uvicorn.run(app, host=host, port=port)
 
 
@@ -4010,12 +4010,22 @@ def main(argv: list[str] | None = None) -> None:
         default=_env_read_only(),
         help="Disable all write operations (or set PLAY_STORE_MCP_READ_ONLY=1)",
     )
+    parser.add_argument(
+        "--preset",
+        choices=["triage"],
+        default=os.environ.get("PLAY_STORE_MCP_PRESET") or None,
+        help="triage: only read tools for reviews, vitals and releases, compact output; "
+        "implies --read-only (or set PLAY_STORE_MCP_PRESET=triage)",
+    )
     args = parser.parse_args(argv)
 
     if args.credentials:
         os.environ["GOOGLE_PLAY_STORE_CREDENTIALS"] = args.credentials
 
-    set_read_only(args.read_only)
+    set_read_only(args.read_only or args.preset is not None)
+    server = mcp
+    if args.preset == "triage":
+        from play_store_mcp.triage import mcp as server  # noqa: PLC0415
 
     logger.info(
         "Starting Play Store MCP Server",
@@ -4023,12 +4033,13 @@ def main(argv: list[str] | None = None) -> None:
         host=args.host if args.transport != "stdio" else None,
         port=args.port if args.transport != "stdio" else None,
         read_only=READ_ONLY,
+        preset=args.preset,
     )
 
     if args.transport == "stdio":
-        mcp.run(transport="stdio")
+        server.run(transport="stdio")
     else:
-        _run_http(args.transport, args.host, args.port)
+        _run_http(args.transport, args.host, args.port, server)
 
 
 if __name__ == "__main__":

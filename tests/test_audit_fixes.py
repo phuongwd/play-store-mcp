@@ -958,7 +958,7 @@ class TestCredentialsEndpointAuth:
             request.headers = {"authorization": "Bearer secret-token"}
             request.json = AsyncMock(return_value={"credentials": _valid_credentials()})
 
-            server._shared_state = {"client": None, "credentials_updated": False}
+            server._shared_state.update({"client": None, "credentials_updated": False})
 
             response = await update_credentials(request)
 

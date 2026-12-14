@@ -2,134 +2,36 @@
 
 from __future__ import annotations
 
-import argparse
 import asyncio
 import base64
 import binascii
 import ipaddress
 import json
-import logging
 import os
 import secrets
-import sys
-from contextlib import asynccontextmanager
 from pathlib import Path
-from typing import Any, TypedDict
+from typing import Any
 
 import structlog
-import uvicorn
 from fastmcp import FastMCP
-from fastmcp.server.dependencies import get_http_headers
-from starlette.middleware import Middleware
-from starlette.middleware.trustedhost import TrustedHostMiddleware
 from starlette.requests import Request
 from starlette.responses import JSONResponse
 
+from play_store_mcp.cli import main
 from play_store_mcp.client import (
     DEFAULT_REGIONS_VERSION,
     PlayStoreClient,
     PlayStoreClientError,
 )
 from play_store_mcp.failure_log import FailureLogMiddleware
-
-# Configure structured logging to stderr (stdout is reserved for MCP JSON-RPC)
-log_level = os.environ.get("PLAY_STORE_MCP_LOG_LEVEL", "INFO")
-numeric_level = getattr(logging, log_level.upper(), logging.INFO)
-structlog.configure(
-    processors=[
-        structlog.processors.TimeStamper(fmt="iso"),
-        structlog.processors.add_log_level,
-        structlog.dev.ConsoleRenderer(),
-    ],
-    wrapper_class=structlog.make_filtering_bound_logger(numeric_level),
-    logger_factory=structlog.PrintLoggerFactory(file=sys.stderr),
+from play_store_mcp.runtime import (
+    _shared_state,
+    env_read_only,
+    get_client_from_context,
+    lifespan,
 )
+
 logger = structlog.get_logger(__name__)
-
-
-def get_client_from_context() -> PlayStoreClient:
-    """Resolve a PlayStoreClient for the current request.
-
-    Per-request credentials in the X-Google-Credentials /
-    X-Google-Credentials-Base64 headers take precedence; otherwise the shared
-    client from the lifespan is used.
-
-    Raises:
-        PlayStoreClientError: if credentials are invalid or unavailable.
-    """
-    headers = get_http_headers() or {}
-
-    if "x-google-credentials" in headers:
-        try:
-            creds_json = json.loads(headers["x-google-credentials"])
-        except json.JSONDecodeError as e:
-            raise PlayStoreClientError(f"Invalid JSON in X-Google-Credentials header: {e}") from e
-        return PlayStoreClient(credentials_json=creds_json)
-
-    if "x-google-credentials-base64" in headers:
-        try:
-            creds_bytes = base64.b64decode(headers["x-google-credentials-base64"])
-            creds_json = json.loads(creds_bytes.decode("utf-8"))
-        except (binascii.Error, UnicodeDecodeError, json.JSONDecodeError) as e:
-            raise PlayStoreClientError(
-                f"Invalid base64 or JSON in X-Google-Credentials-Base64 header: {e}"
-            ) from e
-        return PlayStoreClient(credentials_json=creds_json)
-
-    client: PlayStoreClient | None = _shared_state.get("client")
-    if client is not None:
-        return client
-
-    raise PlayStoreClientError(
-        "No credentials provided. Set X-Google-Credentials or X-Google-Credentials-Base64 header, "
-        "or configure server with GOOGLE_PLAY_STORE_CREDENTIALS environment variable."
-    )
-
-
-class AppState(TypedDict):
-    """Shared state threaded through the FastMCP lifespan context.
-
-    A TypedDict, not a dataclass, so every existing subscript access
-    (``_shared_state["client"]``, including the dict-style access FastMCP's
-    yielded lifespan context and this module's own tests use) keeps working
-    unchanged -- this only adds mypy key-name and value-type checking, no
-    runtime behavior change.
-    """
-
-    client: PlayStoreClient | None
-    credentials_updated: bool
-
-
-# Shared fallback client, used when a request carries no per-request
-# credential header. Populated by the lifespan on startup and swapped by the
-# /credentials route. Module-level so custom routes and get_client_from_context
-# can reach it without depending on framework-internal context plumbing.
-_shared_state: AppState = {"client": None, "credentials_updated": False}
-
-# Recommended minimum length for PLAY_STORE_MCP_ADMIN_TOKEN, below which
-# _run_http logs a startup warning. `openssl rand -hex 32` (the documented
-# recommendation) produces a 64-char token; this is a low bar, not a target.
-_MIN_ADMIN_TOKEN_LENGTH = 16
-
-
-@asynccontextmanager
-async def lifespan(_server: FastMCP):  # type: ignore[no-untyped-def]
-    """Initialize the shared PlayStoreClient on startup."""
-    logger.info("Initializing Play Store MCP Server")
-    try:
-        client = PlayStoreClient()
-        # Validate credentials off the event loop — _get_service() does blocking
-        # discovery/auth, matching the offload used by the /credentials route.
-        _ = await asyncio.to_thread(client._get_service)
-        logger.info("Play Store client initialized successfully")
-        _shared_state["client"] = client
-    except PlayStoreClientError as e:
-        logger.warning("Play Store client initialization failed", error=str(e))
-        _shared_state["client"] = None
-
-    yield _shared_state
-
-    logger.info("Shutting down Play Store MCP Server")
 
 
 def _validate_deploy_file(file_path: str) -> str | None:
@@ -149,19 +51,9 @@ def _validate_rollout(pct: float) -> str | None:
     return None
 
 
-def _env_read_only() -> bool:
-    """Return True if PLAY_STORE_MCP_READ_ONLY is set to a truthy value."""
-    return os.environ.get("PLAY_STORE_MCP_READ_ONLY", "").strip().lower() in {
-        "1",
-        "true",
-        "yes",
-        "on",
-    }
-
-
 # When True, all write/mutating tools are disabled. Initialized from the
 # environment at import time; may be overridden by the --read-only CLI flag.
-READ_ONLY: bool = _env_read_only()
+READ_ONLY: bool = env_read_only()
 
 READ_ONLY_ERROR = (
     "Server is running in read-only mode; write operations are disabled. "
@@ -3906,140 +3798,6 @@ async def update_credentials(request: Request) -> JSONResponse:
             {"success": False, "error": "Internal server error"},
             status_code=500,
         )
-
-
-# =============================================================================
-# Entry Point
-# =============================================================================
-
-
-def _dns_rebinding_disabled() -> bool:
-    """Return True when DNS-rebinding (Host-header) protection is disabled."""
-    return bool(os.environ.get("PLAY_STORE_MCP_DISABLE_DNS_REBINDING"))
-
-
-def _is_wildcard_bind(host: str) -> bool:
-    """Return True if host binds all interfaces (unspecified address) or is unset."""
-    if not host:
-        return True
-    try:
-        return ipaddress.ip_address(host).is_unspecified
-    except ValueError:
-        return False
-
-
-def _run_http(transport: str, host: str, port: int, server: FastMCP | None = None) -> None:
-    """Serve a network transport with DNS-rebinding (Host-header) protection.
-
-    fastmcp v3 has no constructor-level transport security; we attach Starlette
-    TrustedHostMiddleware (which is exactly Host-header validation) unless
-    PLAY_STORE_MCP_DISABLE_DNS_REBINDING is set.
-
-    Downloads are always confined to a base directory by the client (defaulting
-    to the working directory when PLAY_STORE_MCP_DOWNLOAD_DIR is unset), so a
-    network transport is safe to start either way. When the variable is unset we
-    only warn — a network-exposed deployment should point it at a writable
-    directory to control where APK/AAB downloads land, rather than defaulting to
-    the process working directory (which may be read-only on some hosts).
-    """
-    if not os.environ.get("PLAY_STORE_MCP_DOWNLOAD_DIR"):
-        logger.warning(
-            "PLAY_STORE_MCP_DOWNLOAD_DIR is not set; APK/AAB downloads will be confined to "
-            "the server's working directory. Set it to a writable directory to control where "
-            "downloads are written on a network-exposed deployment.",
-            transport=transport,
-        )
-    admin_token = os.environ.get("PLAY_STORE_MCP_ADMIN_TOKEN")
-    if admin_token and len(admin_token) < _MIN_ADMIN_TOKEN_LENGTH:
-        logger.warning(
-            "PLAY_STORE_MCP_ADMIN_TOKEN is shorter than recommended; a weak token makes "
-            "the /credentials endpoint's Bearer-token check easier to brute-force. Use a "
-            "long random value, e.g. `openssl rand -hex 32`.",
-            token_length=len(admin_token),
-            recommended_minimum=_MIN_ADMIN_TOKEN_LENGTH,
-        )
-    middleware: list[Middleware] = []
-    if not _dns_rebinding_disabled():
-        allowed = ["localhost", "127.0.0.1", "[::1]"]
-        if _is_wildcard_bind(host):
-            # Wildcard bind: the reachable Host header is unknown, so protection
-            # stays localhost-only. Remote deployments should terminate at a
-            # reverse proxy and set PLAY_STORE_MCP_DISABLE_DNS_REBINDING.
-            logger.warning(
-                "DNS-rebinding protection allows only localhost on a wildcard bind; "
-                "set PLAY_STORE_MCP_DISABLE_DNS_REBINDING=1 for remote access behind a proxy",
-                host=host,
-            )
-        else:
-            allowed.append(host)
-        middleware.append(Middleware(TrustedHostMiddleware, allowed_hosts=allowed))
-    # transport is constrained to the non-stdio argparse choices ("sse" /
-    # "streamable-http"), both valid http_app transports; argparse types it as str.
-    app = (server or mcp).http_app(transport=transport, middleware=middleware)  # type: ignore[arg-type]
-    uvicorn.run(app, host=host, port=port)
-
-
-def main(argv: list[str] | None = None) -> None:
-    """Run the Play Store MCP Server."""
-    parser = argparse.ArgumentParser(description="Play Store MCP Server")
-    parser.add_argument(
-        "--transport",
-        choices=["stdio", "sse", "streamable-http"],
-        default=os.environ.get("MCP_TRANSPORT", "stdio"),
-        help="Transport protocol (default: stdio, or set MCP_TRANSPORT env var)",
-    )
-    parser.add_argument(
-        "--host",
-        default=os.environ.get("MCP_HOST", "127.0.0.1"),
-        help="Host to bind to for network transports (default: 127.0.0.1)",
-    )
-    parser.add_argument(
-        "--port",
-        type=int,
-        default=int(os.environ.get("MCP_PORT", "8000")),
-        help="Port to bind to for network transports (default: 8000)",
-    )
-    parser.add_argument(
-        "--credentials",
-        default=os.environ.get("GOOGLE_PLAY_STORE_CREDENTIALS"),
-        help="Path to service account JSON key or JSON content (default: GOOGLE_PLAY_STORE_CREDENTIALS env var)",
-    )
-    parser.add_argument(
-        "--read-only",
-        action="store_true",
-        default=_env_read_only(),
-        help="Disable all write operations (or set PLAY_STORE_MCP_READ_ONLY=1)",
-    )
-    parser.add_argument(
-        "--preset",
-        choices=["triage"],
-        default=os.environ.get("PLAY_STORE_MCP_PRESET") or None,
-        help="triage: only read tools for reviews, vitals and releases, compact output; "
-        "implies --read-only (or set PLAY_STORE_MCP_PRESET=triage)",
-    )
-    args = parser.parse_args(argv)
-
-    if args.credentials:
-        os.environ["GOOGLE_PLAY_STORE_CREDENTIALS"] = args.credentials
-
-    set_read_only(args.read_only or args.preset is not None)
-    server = mcp
-    if args.preset == "triage":
-        from play_store_mcp.triage import mcp as server  # noqa: PLC0415
-
-    logger.info(
-        "Starting Play Store MCP Server",
-        transport=args.transport,
-        host=args.host if args.transport != "stdio" else None,
-        port=args.port if args.transport != "stdio" else None,
-        read_only=READ_ONLY,
-        preset=args.preset,
-    )
-
-    if args.transport == "stdio":
-        server.run(transport="stdio")
-    else:
-        _run_http(args.transport, args.host, args.port, server)
 
 
 if __name__ == "__main__":

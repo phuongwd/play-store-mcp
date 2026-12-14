@@ -16,9 +16,8 @@ if TYPE_CHECKING:
 # server.py is built once at import time from whatever CODE_MODE is in the
 # environment at that moment — most of this suite (and the "118 tools"
 # classic-surface assertion) exercises that singleton directly, so pin it to
-# the classic tool list here. Must run before ANY `play_store_mcp` import
-# below (even `play_store_mcp.client`), since `play_store_mcp/__init__.py`
-# eagerly imports `server`. Code-mode-specific tests build fresh transforms
+# the classic tool list here. Must run before the first `play_store_mcp.server`
+# import. Code-mode-specific tests build fresh transforms
 # via server._build_transforms() with their own monkeypatched CODE_MODE and
 # are unaffected by this default.
 os.environ.setdefault("CODE_MODE", "0")
@@ -43,6 +42,13 @@ def _no_backoff_sleep() -> Generator[None, None, None]:
     """Neutralize retry backoff sleeps so retry paths run instantly in tests."""
     with patch("play_store_mcp.client.time.sleep"):
         yield
+
+
+@pytest.fixture
+def restore_quiet_logging() -> Generator[None, None, None]:
+    """Put structlog back to CRITICAL after a test that reconfigures logging."""
+    yield
+    structlog.configure(wrapper_class=structlog.make_filtering_bound_logger(logging.CRITICAL))
 
 
 @pytest.fixture(autouse=True)

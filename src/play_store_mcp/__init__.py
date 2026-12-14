@@ -2,7 +2,7 @@
 
 from importlib.metadata import PackageNotFoundError, version
 
-from play_store_mcp.server import main
+from play_store_mcp.cli import main
 
 try:
     # Single source of truth: the version declared in pyproject.toml.

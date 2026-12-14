@@ -4,17 +4,25 @@ from __future__ import annotations
 
 import asyncio
 import json
+import logging
+import os
+import subprocess
+import sys
 from datetime import UTC, datetime
-from typing import Any
+from typing import TYPE_CHECKING, Any
 from unittest.mock import MagicMock, patch
 
 import pytest
+import structlog
 from fastmcp import Client
 
-from play_store_mcp import server, triage
+from play_store_mcp import cli, runtime, server, triage
 from play_store_mcp.client import PlayStoreClient, PlayStoreClientError
 from play_store_mcp.models import Review, TrackReleaseSummary
 from tests import preset_size
+
+if TYPE_CHECKING:
+    from collections.abc import Iterator
 
 PACKAGE = "com.example.app"
 
@@ -72,33 +80,112 @@ def test_preset_exposes_only_read_tools_without_output_schema() -> None:
             assert "anyOf" not in spec
 
 
-def test_main_preset_runs_triage_server_read_only(monkeypatch: pytest.MonkeyPatch) -> None:
+@pytest.fixture
+def _no_preset_env(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
     monkeypatch.delenv("PLAY_STORE_MCP_PRESET", raising=False)
-    monkeypatch.setattr(server, "READ_ONLY", False)
+    monkeypatch.delenv("PLAY_STORE_MCP_LOG_LEVEL", raising=False)
+    yield
+    # main() reconfigured logging for the preset; put the suite's quiet level back.
+    structlog.configure(wrapper_class=structlog.make_filtering_bound_logger(logging.CRITICAL))
+
+
+@pytest.mark.usefixtures("_no_preset_env")
+def test_main_preset_runs_triage_server_quietly(capsys: pytest.CaptureFixture[str]) -> None:
     with (
         patch.object(triage.mcp, "run") as triage_run,
         patch.object(server.mcp, "run") as full_run,
     ):
-        server.main(["--preset", "triage"])
-    triage_run.assert_called_once_with(transport="stdio")
+        cli.main(["--preset", "triage"])
+    triage_run.assert_called_once_with(transport="stdio", show_banner=False, log_level="WARNING")
     full_run.assert_not_called()
-    assert server.READ_ONLY is True
+    # Default under the preset: warnings and errors only.
+    log = structlog.get_logger("probe")
+    log.info("info-line")
+    log.warning("warning-line")
+    err = capsys.readouterr().err
+    assert "info-line" not in err
+    assert "Starting Play Store MCP Server" not in err
+    assert "warning-line" in err
 
 
-def test_main_preset_network_transport_serves_triage(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.delenv("PLAY_STORE_MCP_PRESET", raising=False)
-    monkeypatch.setattr(server, "READ_ONLY", False)
-    with patch.object(server, "_run_http") as run_http:
-        server.main(["--preset", "triage", "--transport", "streamable-http"])
+@pytest.mark.usefixtures("_no_preset_env")
+def test_main_preset_log_level_env_turns_on_debug(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("PLAY_STORE_MCP_LOG_LEVEL", "debug")
+    with patch.object(triage.mcp, "run") as triage_run:
+        cli.main(["--preset", "triage"])
+    triage_run.assert_called_once_with(transport="stdio", show_banner=False, log_level="DEBUG")
+
+
+@pytest.mark.usefixtures("_no_preset_env")
+def test_main_preset_network_transport_serves_triage() -> None:
+    with patch.object(runtime, "run_http") as run_http:
+        cli.main(["--preset", "triage", "--transport", "streamable-http"])
     run_http.assert_called_once_with("streamable-http", "127.0.0.1", 8000, triage.mcp)
 
 
-def test_main_preset_from_env(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("PLAY_STORE_MCP_PRESET", "triage")
-    monkeypatch.setattr(server, "READ_ONLY", False)
-    with patch.object(triage.mcp, "run") as triage_run:
-        server.main([])
+@pytest.mark.usefixtures("_no_preset_env")
+@pytest.mark.parametrize("value", ["triage", "Triage", " TRIAGE "])
+def test_main_preset_from_env_ignores_case(monkeypatch: pytest.MonkeyPatch, value: str) -> None:
+    monkeypatch.setenv("PLAY_STORE_MCP_PRESET", value)
+    with (
+        patch.object(triage.mcp, "run") as triage_run,
+        patch.object(server.mcp, "run") as full_run,
+    ):
+        cli.main([])
     triage_run.assert_called_once()
+    full_run.assert_not_called()
+
+
+@pytest.mark.usefixtures("_no_preset_env")
+def test_main_preset_flag_ignores_case() -> None:
+    with patch.object(triage.mcp, "run") as triage_run:
+        cli.main(["--preset", "Triage"])
+    triage_run.assert_called_once()
+
+
+@pytest.mark.usefixtures("_no_preset_env")
+def test_main_unknown_preset_env_fails_fast(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setenv("PLAY_STORE_MCP_PRESET", "triag")
+    with (
+        patch.object(triage.mcp, "run") as triage_run,
+        patch.object(server.mcp, "run") as full_run,
+        pytest.raises(SystemExit) as exc,
+    ):
+        cli.main([])
+    assert exc.value.code == 2
+    assert "PLAY_STORE_MCP_PRESET='triag' is not a known preset (choose from: triage)" in (
+        capsys.readouterr().err
+    )
+    triage_run.assert_not_called()
+    full_run.assert_not_called()
+
+
+@pytest.mark.usefixtures("_no_preset_env")
+def test_main_unknown_preset_flag_fails_fast() -> None:
+    with patch.object(server.mcp, "run") as full_run, pytest.raises(SystemExit) as exc:
+        cli.main(["--preset", "lean"])
+    assert exc.value.code == 2
+    full_run.assert_not_called()
+
+
+def test_preset_import_does_not_build_full_server() -> None:
+    """The entry point and the triage server load without importing server.py."""
+    code = (
+        "import sys\n"
+        "import play_store_mcp\n"
+        "from play_store_mcp import triage\n"
+        "assert 'play_store_mcp.server' not in sys.modules, 'full server was built'\n"
+    )
+    env = {
+        k: v for k, v in os.environ.items() if not k.startswith(("PLAY_STORE_MCP_", "CODE_MODE"))
+    }
+    result = subprocess.run(  # noqa: S603
+        [sys.executable, "-c", code], capture_output=True, text=True, env=env, check=False
+    )
+    assert result.returncode == 0, result.stderr
+    assert "code-mode" not in result.stderr
 
 
 def test_main_without_preset_runs_full_server(monkeypatch: pytest.MonkeyPatch) -> None:

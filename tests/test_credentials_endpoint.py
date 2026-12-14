@@ -39,7 +39,7 @@ async def test_update_credentials_with_json_object(mock_credentials):
         mock_request.client.host = "127.0.0.1"
         mock_request.json = AsyncMock(return_value={"credentials": mock_credentials})
 
-        server._shared_state = {"client": None, "credentials_updated": False}
+        server._shared_state.update({"client": None, "credentials_updated": False})
 
         response = await update_credentials(mock_request)
 
@@ -65,7 +65,7 @@ async def test_update_credentials_with_json_string(mock_credentials):
         mock_request.client.host = "127.0.0.1"
         mock_request.json = AsyncMock(return_value={"credentials": credentials_str})
 
-        server._shared_state = {"client": None, "credentials_updated": False}
+        server._shared_state.update({"client": None, "credentials_updated": False})
 
         response = await update_credentials(mock_request)
 
@@ -92,7 +92,7 @@ async def test_update_credentials_with_base64(mock_credentials):
         mock_request.client.host = "127.0.0.1"
         mock_request.json = AsyncMock(return_value={"credentials_base64": credentials_b64})
 
-        server._shared_state = {"client": None, "credentials_updated": False}
+        server._shared_state.update({"client": None, "credentials_updated": False})
 
         response = await update_credentials(mock_request)
 
@@ -126,7 +126,7 @@ async def test_update_credentials_with_path(tmp_path):
         mock_request.client.host = "127.0.0.1"
         mock_request.json = AsyncMock(return_value={"credentials_path": str(creds_file)})
 
-        server._shared_state = {"client": None, "credentials_updated": False}
+        server._shared_state.update({"client": None, "credentials_updated": False})
 
         response = await update_credentials(mock_request)
 
@@ -148,7 +148,7 @@ async def test_update_credentials_missing_data():
     mock_request.client.host = "127.0.0.1"
     mock_request.json = AsyncMock(return_value={})
 
-    server._shared_state = {"client": None, "credentials_updated": False}
+    server._shared_state.update({"client": None, "credentials_updated": False})
 
     response = await update_credentials(mock_request)
 
@@ -170,7 +170,7 @@ async def test_update_credentials_invalid_json_string():
     mock_request.client.host = "127.0.0.1"
     mock_request.json = AsyncMock(return_value={"credentials": "not valid json"})
 
-    server._shared_state = {"client": None, "credentials_updated": False}
+    server._shared_state.update({"client": None, "credentials_updated": False})
 
     response = await update_credentials(mock_request)
 
@@ -192,7 +192,7 @@ async def test_update_credentials_invalid_type():
     mock_request.client.host = "127.0.0.1"
     mock_request.json = AsyncMock(return_value={"credentials": 123})
 
-    server._shared_state = {"client": None, "credentials_updated": False}
+    server._shared_state.update({"client": None, "credentials_updated": False})
 
     response = await update_credentials(mock_request)
 
@@ -219,7 +219,7 @@ async def test_update_credentials_invalid_credentials(mock_credentials):
         mock_request.client.host = "127.0.0.1"
         mock_request.json = AsyncMock(return_value={"credentials": mock_credentials})
 
-        server._shared_state = {"client": None, "credentials_updated": False}
+        server._shared_state.update({"client": None, "credentials_updated": False})
 
         response = await update_credentials(mock_request)
 
@@ -241,7 +241,7 @@ async def test_update_credentials_malformed_request():
     mock_request.client.host = "127.0.0.1"
     mock_request.json = AsyncMock(side_effect=json.JSONDecodeError("test", "test", 0))
 
-    server._shared_state = {"client": None, "credentials_updated": False}
+    server._shared_state.update({"client": None, "credentials_updated": False})
 
     response = await update_credentials(mock_request)
 
@@ -262,7 +262,7 @@ async def test_update_credentials_invalid_base64():
     mock_request.client.host = "127.0.0.1"
     mock_request.json = AsyncMock(return_value={"credentials_base64": "not-valid-base64!!!"})
 
-    server._shared_state = {"client": None, "credentials_updated": False}
+    server._shared_state.update({"client": None, "credentials_updated": False})
 
     response = await update_credentials(mock_request)
 

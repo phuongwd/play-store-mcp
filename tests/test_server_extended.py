@@ -10,6 +10,7 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
+from play_store_mcp import runtime
 from play_store_mcp.client import PlayStoreClient, PlayStoreClientError
 from play_store_mcp.models import (
     AppDetails,
@@ -104,7 +105,7 @@ def _patch_mcp_context(mock_client: MagicMock, monkeypatch: pytest.MonkeyPatch) 
     """Route get_client_from_context to the mock client for tool tests."""
     from play_store_mcp import server
 
-    monkeypatch.setattr(server, "get_http_headers", dict)
+    monkeypatch.setattr(runtime, "get_http_headers", dict)
     monkeypatch.setitem(server._shared_state, "client", mock_client)
 
 
@@ -124,8 +125,8 @@ class TestLifespan:
         mock_server = MagicMock()
 
         with (
-            patch("play_store_mcp.server.PlayStoreClient") as MockClient,
-            patch("play_store_mcp.server.PlayStoreClientError", PlayStoreClientError),
+            patch("play_store_mcp.runtime.PlayStoreClient") as MockClient,
+            patch("play_store_mcp.runtime.PlayStoreClientError", PlayStoreClientError),
         ):
             instance = MockClient.return_value
             instance._get_service.return_value = MagicMock()
@@ -142,8 +143,8 @@ class TestLifespan:
         mock_server = MagicMock()
 
         with (
-            patch("play_store_mcp.server.PlayStoreClient") as MockClient,
-            patch("play_store_mcp.server.PlayStoreClientError", PlayStoreClientError),
+            patch("play_store_mcp.runtime.PlayStoreClient") as MockClient,
+            patch("play_store_mcp.runtime.PlayStoreClientError", PlayStoreClientError),
         ):
             instance = MockClient.return_value
             instance._get_service.side_effect = PlayStoreClientError("bad creds")
@@ -817,15 +818,15 @@ class TestServerMain:
     def test_main_passes_host_port_for_network_transport(
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        """A network transport forwards transport/host/port to _run_http()."""
+        """A network transport forwards transport/host/port to run_http()."""
         from play_store_mcp import server
 
         calls: dict[str, Any] = {}
 
-        def fake_run_http(transport: str, host: str, port: int, app: Any = None) -> None:
+        def fakerun_http(transport: str, host: str, port: int, app: Any = None) -> None:
             calls.update(transport=transport, host=host, port=port, app=app)
 
-        monkeypatch.setattr(server, "_run_http", fake_run_http)
+        monkeypatch.setattr(runtime, "run_http", fakerun_http)
         server.main(["--transport", "streamable-http", "--host", "192.168.1.10", "--port", "9999"])
         assert calls["transport"] == "streamable-http"
         assert calls["host"] == "192.168.1.10"
@@ -853,14 +854,14 @@ class TestServerMain:
 
 
 # =========================================================================
-# _run_http — DNS-rebinding protection via TrustedHostMiddleware
+# run_http - DNS-rebinding protection via TrustedHostMiddleware
 # =========================================================================
 
 
-def test_run_http_adds_trusted_host_middleware(
+def testrun_http_adds_trusted_host_middleware(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Any
 ) -> None:
-    """Without the disable env var, _run_http attaches TrustedHostMiddleware."""
+    """Without the disable env var, run_http attaches TrustedHostMiddleware."""
     from starlette.middleware.trustedhost import TrustedHostMiddleware
 
     from play_store_mcp import server
@@ -879,18 +880,18 @@ def test_run_http_adds_trusted_host_middleware(
             captured["served"] = (args, kwargs)
 
     monkeypatch.setattr(server.mcp, "http_app", fake_http_app)
-    monkeypatch.setattr(server, "uvicorn", FakeUvicorn)
+    monkeypatch.setattr(runtime, "uvicorn", FakeUvicorn)
 
-    server._run_http("streamable-http", "127.0.0.1", 8000)
+    runtime.run_http("streamable-http", "127.0.0.1", 8000, server.mcp)
 
     classes = [m.cls for m in captured["middleware"]]
     assert TrustedHostMiddleware in classes
 
 
-def test_run_http_skips_middleware_when_disabled(
+def testrun_http_skips_middleware_when_disabled(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Any
 ) -> None:
-    """With the disable env var set, _run_http attaches no middleware."""
+    """With the disable env var set, run_http attaches no middleware."""
     from play_store_mcp import server
 
     monkeypatch.setenv("PLAY_STORE_MCP_DISABLE_DNS_REBINDING", "1")
@@ -907,13 +908,13 @@ def test_run_http_skips_middleware_when_disabled(
             pass
 
     monkeypatch.setattr(server.mcp, "http_app", fake_http_app)
-    monkeypatch.setattr(server, "uvicorn", FakeUvicorn)
+    monkeypatch.setattr(runtime, "uvicorn", FakeUvicorn)
 
-    server._run_http("streamable-http", "127.0.0.1", 8000)
+    runtime.run_http("streamable-http", "127.0.0.1", 8000, server.mcp)
     assert captured.get("middleware") in (None, [])
 
 
-def test_run_http_wildcard_bind_stays_localhost_only(
+def testrun_http_wildcard_bind_stays_localhost_only(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Any
 ) -> None:
     """A wildcard bind (0.0.0.0) must not put the literal wildcard in allowed_hosts."""
@@ -933,9 +934,9 @@ def test_run_http_wildcard_bind_stays_localhost_only(
             pass
 
     monkeypatch.setattr(server.mcp, "http_app", fake_http_app)
-    monkeypatch.setattr(server, "uvicorn", FakeUvicorn)
+    monkeypatch.setattr(runtime, "uvicorn", FakeUvicorn)
 
-    server._run_http("streamable-http", "0.0.0.0", 8000)  # noqa: S104 — exercising wildcard branch
+    runtime.run_http("streamable-http", "0.0.0.0", 8000, server.mcp)  # noqa: S104 - exercising wildcard branch
 
     allowed = captured["middleware"][0].kwargs["allowed_hosts"]
     assert "0.0.0.0" not in allowed  # noqa: S104
@@ -943,7 +944,7 @@ def test_run_http_wildcard_bind_stays_localhost_only(
     assert "127.0.0.1" in allowed
 
 
-def test_run_http_warns_without_download_dir_but_starts(monkeypatch: pytest.MonkeyPatch) -> None:
+def testrun_http_warns_without_download_dir_but_starts(monkeypatch: pytest.MonkeyPatch) -> None:
     """Without PLAY_STORE_MCP_DOWNLOAD_DIR a network transport warns but still starts.
 
     Downloads are confined by the client regardless (defaulting to the working
@@ -965,15 +966,15 @@ def test_run_http_warns_without_download_dir_but_starts(monkeypatch: pytest.Monk
             captured["served"] = True
 
     monkeypatch.setattr(server.mcp, "http_app", fake_http_app)
-    monkeypatch.setattr(server, "uvicorn", FakeUvicorn)
+    monkeypatch.setattr(runtime, "uvicorn", FakeUvicorn)
 
     # Must not raise SystemExit; the server proceeds to serve.
-    server._run_http("streamable-http", "127.0.0.1", 8000)
+    runtime.run_http("streamable-http", "127.0.0.1", 8000, server.mcp)
     assert captured.get("served") is True
 
 
-def _stub_run_http_startup(monkeypatch: pytest.MonkeyPatch, server: Any) -> None:
-    """Stub out the ASGI app/uvicorn bits of _run_http so it returns immediately."""
+def _stubrun_http_startup(monkeypatch: pytest.MonkeyPatch, server: Any) -> None:
+    """Stub out the ASGI app/uvicorn bits of run_http so it returns immediately."""
 
     def fake_http_app(**_kwargs: Any) -> str:
         return "ASGI_APP"
@@ -984,11 +985,11 @@ def _stub_run_http_startup(monkeypatch: pytest.MonkeyPatch, server: Any) -> None
             pass
 
     monkeypatch.setattr(server.mcp, "http_app", fake_http_app)
-    monkeypatch.setattr(server, "uvicorn", FakeUvicorn)
+    monkeypatch.setattr(runtime, "uvicorn", FakeUvicorn)
 
 
 @pytest.mark.parametrize("admin_token", ["short", "a" * 15])
-def test_run_http_warns_on_weak_admin_token(
+def testrun_http_warns_on_weak_admin_token(
     admin_token: str, monkeypatch: pytest.MonkeyPatch, tmp_path: Any
 ) -> None:
     """A PLAY_STORE_MCP_ADMIN_TOKEN under the recommended minimum length logs a warning."""
@@ -996,16 +997,16 @@ def test_run_http_warns_on_weak_admin_token(
 
     monkeypatch.setenv("PLAY_STORE_MCP_ADMIN_TOKEN", admin_token)
     monkeypatch.setenv("PLAY_STORE_MCP_DOWNLOAD_DIR", str(tmp_path))
-    _stub_run_http_startup(monkeypatch, server)
+    _stubrun_http_startup(monkeypatch, server)
 
-    with patch.object(server.logger, "warning") as mock_warning:
-        server._run_http("streamable-http", "127.0.0.1", 8000)
+    with patch.object(runtime.logger, "warning") as mock_warning:
+        runtime.run_http("streamable-http", "127.0.0.1", 8000, server.mcp)
 
     messages = [call.args[0] for call in mock_warning.call_args_list]
     assert any("PLAY_STORE_MCP_ADMIN_TOKEN is shorter than recommended" in m for m in messages)
 
 
-def test_run_http_no_warning_for_strong_admin_token(
+def testrun_http_no_warning_for_strong_admin_token(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Any
 ) -> None:
     """An admin token at or above the recommended minimum length logs no warning."""
@@ -1013,16 +1014,16 @@ def test_run_http_no_warning_for_strong_admin_token(
 
     monkeypatch.setenv("PLAY_STORE_MCP_ADMIN_TOKEN", "a" * 32)
     monkeypatch.setenv("PLAY_STORE_MCP_DOWNLOAD_DIR", str(tmp_path))
-    _stub_run_http_startup(monkeypatch, server)
+    _stubrun_http_startup(monkeypatch, server)
 
-    with patch.object(server.logger, "warning") as mock_warning:
-        server._run_http("streamable-http", "127.0.0.1", 8000)
+    with patch.object(runtime.logger, "warning") as mock_warning:
+        runtime.run_http("streamable-http", "127.0.0.1", 8000, server.mcp)
 
     messages = [call.args[0] for call in mock_warning.call_args_list]
     assert not any("PLAY_STORE_MCP_ADMIN_TOKEN" in m for m in messages)
 
 
-def test_run_http_no_warning_when_admin_token_unset(
+def testrun_http_no_warning_when_admin_token_unset(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Any
 ) -> None:
     """No admin token configured logs no admin-token warning (loopback-only mode is not weak)."""
@@ -1030,10 +1031,10 @@ def test_run_http_no_warning_when_admin_token_unset(
 
     monkeypatch.delenv("PLAY_STORE_MCP_ADMIN_TOKEN", raising=False)
     monkeypatch.setenv("PLAY_STORE_MCP_DOWNLOAD_DIR", str(tmp_path))
-    _stub_run_http_startup(monkeypatch, server)
+    _stubrun_http_startup(monkeypatch, server)
 
-    with patch.object(server.logger, "warning") as mock_warning:
-        server._run_http("streamable-http", "127.0.0.1", 8000)
+    with patch.object(runtime.logger, "warning") as mock_warning:
+        runtime.run_http("streamable-http", "127.0.0.1", 8000, server.mcp)
 
     messages = [call.args[0] for call in mock_warning.call_args_list]
     assert not any("PLAY_STORE_MCP_ADMIN_TOKEN" in m for m in messages)
@@ -1052,9 +1053,8 @@ def test_run_http_no_warning_when_admin_token_unset(
 )
 def test_is_wildcard_bind(host: str, expected: bool) -> None:
     """_is_wildcard_bind flags unspecified/unset binds, not concrete hosts or names."""
-    from play_store_mcp import server
 
-    assert server._is_wildcard_bind(host) is expected
+    assert runtime._is_wildcard_bind(host) is expected
 
 
 # =========================================================================
@@ -1069,7 +1069,7 @@ class TestGetClientFromContext:
         from play_store_mcp import server
 
         monkeypatch.setattr(
-            server,
+            runtime,
             "get_http_headers",
             lambda: {"x-google-credentials": '{"type": "service_account"}'},
         )
@@ -1079,7 +1079,7 @@ class TestGetClientFromContext:
             created["creds"] = credentials_json
             return "CLIENT"
 
-        monkeypatch.setattr(server, "PlayStoreClient", fake_client)
+        monkeypatch.setattr(runtime, "PlayStoreClient", fake_client)
         assert server.get_client_from_context() == "CLIENT"
         assert created["creds"] == {"type": "service_account"}
 
@@ -1087,7 +1087,7 @@ class TestGetClientFromContext:
         from play_store_mcp import server
 
         monkeypatch.setattr(
-            server, "get_http_headers", lambda: {"x-google-credentials": "not-json"}
+            runtime, "get_http_headers", lambda: {"x-google-credentials": "not-json"}
         )
         with pytest.raises(server.PlayStoreClientError, match="Invalid JSON"):
             server.get_client_from_context()
@@ -1097,7 +1097,7 @@ class TestGetClientFromContext:
 
         b64 = base64.b64encode(b'{"type":"service_account"}').decode()
         monkeypatch.setattr(
-            server, "get_http_headers", lambda: {"x-google-credentials-base64": b64}
+            runtime, "get_http_headers", lambda: {"x-google-credentials-base64": b64}
         )
         created = {}
 
@@ -1105,7 +1105,7 @@ class TestGetClientFromContext:
             created["creds"] = credentials_json
             return "CLIENT"
 
-        monkeypatch.setattr(server, "PlayStoreClient", fake_client)
+        monkeypatch.setattr(runtime, "PlayStoreClient", fake_client)
         assert server.get_client_from_context() == "CLIENT"
         assert created["creds"] == {"type": "service_account"}
 
@@ -1113,7 +1113,7 @@ class TestGetClientFromContext:
         from play_store_mcp import server
 
         monkeypatch.setattr(
-            server,
+            runtime,
             "get_http_headers",
             lambda: {"x-google-credentials-base64": "!!!not-base64!!!"},
         )
@@ -1123,14 +1123,14 @@ class TestGetClientFromContext:
     def test_falls_back_to_shared_client(self, monkeypatch: pytest.MonkeyPatch) -> None:
         from play_store_mcp import server
 
-        monkeypatch.setattr(server, "get_http_headers", dict)
+        monkeypatch.setattr(runtime, "get_http_headers", dict)
         monkeypatch.setitem(server._shared_state, "client", "SHARED")
         assert server.get_client_from_context() == "SHARED"
 
     def test_no_credentials_raises(self, monkeypatch: pytest.MonkeyPatch) -> None:
         from play_store_mcp import server
 
-        monkeypatch.setattr(server, "get_http_headers", dict)
+        monkeypatch.setattr(runtime, "get_http_headers", dict)
         monkeypatch.setitem(server._shared_state, "client", None)
         with pytest.raises(server.PlayStoreClientError, match="No credentials"):
             server.get_client_from_context()
@@ -1150,7 +1150,7 @@ class TestGetClientFromContext:
         from play_store_mcp import server
 
         monkeypatch.setattr(
-            server,
+            runtime,
             "get_http_headers",
             lambda: {
                 "x-google-credentials": (

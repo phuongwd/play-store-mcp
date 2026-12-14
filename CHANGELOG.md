@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- `--preset triage` / `PLAY_STORE_MCP_PRESET=triage`: a read-only server with
+  four tools (`reviews`, `review`, `vitals`, `releases`), short descriptions,
+  no output schemas and compact `cols`/`rows` JSON results. `vitals` reads
+  crash and ANR rates per version from the Play Developer Reporting API.
 - `list_track_releases` tool: lists a track's releases with their review state
   (`DRAFT`, `NOT_SENT_FOR_REVIEW`, `IN_REVIEW`, `APPROVED_NOT_PUBLISHED`,
   `NOT_APPROVED`, `PUBLISHED`) via `applications.tracks.releases.list`. Read-only,

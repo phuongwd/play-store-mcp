@@ -13,7 +13,7 @@ import ssl
 import tempfile
 import threading
 import time
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, TypeVar
 
@@ -81,6 +81,10 @@ logger = structlog.get_logger(__name__)
 
 # API scopes required for Play Developer API
 SCOPES = ["https://www.googleapis.com/auth/androidpublisher"]
+# Scope for the Play Developer Reporting API (Android vitals).
+REPORTING_SCOPES = ["https://www.googleapis.com/auth/playdeveloperreporting"]
+# Reporting API metric set resource per vitals kind.
+_VITALS_METRIC_SETS = {"crash": "crashRateMetricSet", "anr": "anrRateMetricSet"}
 
 # The fixed OAuth token endpoint Google issues in every service account JSON
 # key. Enforced in _build_credentials_from_info to prevent a spoofed
@@ -536,6 +540,9 @@ class PlayStoreClient:
             else os.environ.get("PLAY_STORE_MCP_DOWNLOAD_DIR")
         )
         self._service: AndroidPublisherResource | None = None
+        # Resolved once and reused, so a one-shot source (e.g. /dev/fd/N) is read once.
+        self._credentials: Any = None
+        self._reporting_service: Any = None
         # Serializes API I/O on this client's single (non-thread-safe) httplib2
         # transport. The shared fallback client is used across concurrent tool
         # worker threads; per-request header clients each get their own lock.
@@ -769,6 +776,7 @@ class PlayStoreClient:
 
             try:
                 credentials = self._resolve_credentials()
+                self._credentials = credentials
                 self._service = build(
                     "androidpublisher",
                     "v3",
@@ -6602,3 +6610,88 @@ class PlayStoreClient:
             raise PlayStoreClientError(
                 f"Failed to upload internal app sharing bundle: {e.reason}"
             ) from e
+
+    # =========================================================================
+    # Play Developer Reporting API (Android vitals)
+    # =========================================================================
+
+    def _get_reporting_service(self) -> Any:
+        """Get or create the Reporting API service, reusing the resolved credentials."""
+        if self._reporting_service is not None:
+            return self._reporting_service
+        self._get_service()
+        with self._service_lock:
+            if self._reporting_service is None:
+                self._reporting_service = build(
+                    "playdeveloperreporting",
+                    "v1beta1",
+                    credentials=self._credentials.with_scopes(REPORTING_SCOPES),
+                    cache_discovery=False,
+                )
+        return self._reporting_service
+
+    def query_vitals(
+        self,
+        package_name: str,
+        kind: str,
+        metrics: list[str],
+        dimensions: list[str] | None = None,
+    ) -> list[dict[str, Any]]:
+        """Query one day of a vitals metric set: the latest day with DAILY data.
+
+        Args:
+            package_name: App package name.
+            kind: ``crash`` or ``anr``.
+            metrics: Metric names of that metric set (e.g. ``crashRate28dUserWeighted``).
+            dimensions: Optional dimensions to slice by (e.g. ``["versionCode"]``).
+
+        Returns:
+            The Reporting API ``MetricsRow`` dicts for that day.
+        """
+        if kind not in _VITALS_METRIC_SETS:
+            raise PlayStoreClientError(f"Unknown vitals kind {kind!r}: use crash or anr")
+        if not _PACKAGE_NAME_PATTERN.fullmatch(package_name):
+            raise PlayStoreClientError(f"Invalid package name {package_name!r}")
+        reporting = self._get_reporting_service()
+        resource = (
+            reporting.vitals().crashrate() if kind == "crash" else reporting.vitals().anrrate()
+        )
+        name = f"apps/{package_name}/{_VITALS_METRIC_SETS[kind]}"
+        try:
+            metric_set = self._execute(resource.get(name=name))
+            end = _latest_daily_end(metric_set)
+            start = _previous_day(end)
+            body: dict[str, Any] = {
+                "timelineSpec": {"aggregationPeriod": "DAILY", "startTime": start, "endTime": end},
+                "metrics": metrics,
+                "dimensions": dimensions or [],
+                "pageSize": 1000,
+            }
+            # A query is a read, so a retry after an ambiguous failure is harmless.
+            result = self._execute(resource.query(name=name, body=body), retry_ambiguous=True)
+        except HttpError as e:
+            self._logger.exception("Failed to query vitals", kind=kind, error=str(e))
+            raise PlayStoreClientError(f"Failed to query {kind} vitals: {e.reason}") from e
+        rows: list[dict[str, Any]] = result.get("rows", [])
+        return rows
+
+
+_DAILY_DATE_TIME_FIELDS = frozenset({"year", "month", "day", "timeZone", "utcOffset"})
+
+
+def _latest_daily_end(metric_set: dict[str, Any]) -> dict[str, Any]:
+    """Return the DAILY ``latestEndTime`` from a metric set's freshness info."""
+    for freshness in metric_set.get("freshnessInfo", {}).get("freshnesses", []):
+        if freshness.get("aggregationPeriod") == "DAILY" and freshness.get("latestEndTime"):
+            # DAILY bounds must leave hours/minutes/seconds/nanos unset.
+            end: dict[str, Any] = freshness["latestEndTime"]
+            return {k: v for k, v in end.items() if k in _DAILY_DATE_TIME_FIELDS}
+    raise PlayStoreClientError("Vitals metric set has no DAILY data yet")
+
+
+def _previous_day(day: dict[str, Any]) -> dict[str, Any]:
+    """Return the DateTime one calendar day before ``day``, keeping its time zone."""
+    previous = date(day["year"], day["month"], day["day"]) - timedelta(days=1)
+    result = {k: v for k, v in day.items() if k not in {"year", "month", "day"}}
+    result.update(year=previous.year, month=previous.month, day=previous.day)
+    return result

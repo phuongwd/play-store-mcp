@@ -1,0 +1,1922 @@
+{
+ "reviews": [
+  {
+   "reviewId": "gp:AOqpTOL2EDLbdDZ1c5jAU2rjTbrNLwMtshF6PwKluYIFdlKdMwj6uUvtaiJVfU7wicpHdEoziIbob-y6ShRfh2zucR",
+   "authorName": "User 0",
+   "comments": [
+    {
+     "userComment": {
+      "text": "\tCustomer support answered quickly but the problem is still not fixed after reinstalling the app. The offline mode also lost all my downloaded summaries twice this month, which is very frustrating on flights.",
+      "lastModified": {
+       "seconds": "1765600000",
+       "nanos": 123000000
+      },
+      "starRating": 2,
+      "reviewerLanguage": "fr",
+      "device": "oriole",
+      "androidOsVersion": 30,
+      "appVersionCode": 51200,
+      "appVersionName": "5.12.0",
+      "thumbsUpCount": 5,
+      "thumbsDownCount": 0,
+      "deviceMetadata": {
+       "productName": "Pixel 6 (oriole)",
+       "manufacturer": "Google",
+       "deviceClass": "phone",
+       "screenWidthPx": 1080,
+       "screenHeightPx": 2400,
+       "nativePlatform": "arm64-v8a,armeabi-v7a,armeabi",
+       "screenDensityDpi": 420,
+       "glEsVersion": 196610,
+       "cpuModel": "SM7125",
+       "cpuMake": "Qualcomm",
+       "ramMb": 5632
+      }
+     }
+    }
+   ]
+  },
+  {
+   "reviewId": "gp:AOqpTOw7gBOirOl3U6AhWNmZTvUAp_COuneHeKK_IQQ8Vh2bZnzv45PfcIrCdcAJHdIEqJej_bQ8f80YMM3t207GMH",
+   "authorName": "User 1",
+   "comments": [
+    {
+     "userComment": {
+      "text": "\tOtherwise the selection of books and articles is excellent and the summaries are well written. I have been a subscriber for three years and generally like the content a lot.",
+      "lastModified": {
+       "seconds": "1765591000",
+       "nanos": 123000000
+      },
+      "starRating": 2,
+      "reviewerLanguage": "es",
+      "device": "a52q",
+      "androidOsVersion": 35,
+      "appVersionCode": 51200,
+      "appVersionName": "5.12.0",
+      "thumbsUpCount": 4,
+      "thumbsDownCount": 0,
+      "deviceMetadata": {
+       "productName": "Galaxy A52 (a52q)",
+       "manufacturer": "Samsung",
+       "deviceClass": "phone",
+       "screenWidthPx": 1080,
+       "screenHeightPx": 2400,
+       "nativePlatform": "arm64-v8a,armeabi-v7a,armeabi",
+       "screenDensityDpi": 420,
+       "glEsVersion": 196610,
+       "cpuModel": "SM7125",
+       "cpuMake": "Qualcomm",
+       "ramMb": 5632
+      }
+     }
+    },
+    {
+     "developerComment": {
+      "text": "Thanks for your feedback. Please contact support@example.com so we can look into this.",
+      "lastModified": {
+       "seconds": "1765594600",
+       "nanos": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "reviewId": "gp:AOqpTOj7fJ4MGBLeV0_9bzHVwAxh6k2_TYlbHHoHG9UHKXIIezPfFK1ohaoehyQm6oJB6MJbhQsIfvkU4mBmNRhONT",
+   "authorName": "User 2",
+   "comments": [
+    {
+     "userComment": {
+      "text": "\tLove the 10-minute format.",
+      "lastModified": {
+       "seconds": "1765582000",
+       "nanos": 123000000
+      },
+      "starRating": 2,
+      "reviewerLanguage": "en",
+      "device": "a52q",
+      "androidOsVersion": 35,
+      "appVersionCode": 51200,
+      "appVersionName": "5.12.0",
+      "thumbsUpCount": 1,
+      "thumbsDownCount": 0,
+      "deviceMetadata": {
+       "productName": "Galaxy A52 (a52q)",
+       "manufacturer": "Samsung",
+       "deviceClass": "phone",
+       "screenWidthPx": 1080,
+       "screenHeightPx": 2400,
+       "nativePlatform": "arm64-v8a,armeabi-v7a,armeabi",
+       "screenDensityDpi": 420,
+       "glEsVersion": 196610,
+       "cpuModel": "SM7125",
+       "cpuMake": "Qualcomm",
+       "ramMb": 5632
+      }
+     }
+    }
+   ]
+  },
+  {
+   "reviewId": "gp:AOqpTOGL2jFAqQhU42BOJTEvS3QFnuFtafNt0TeUW0DWq0fiUNwE8cZ6sndcDYzqjIjszqDOhWhEN3so3OxYgF3AZu",
+   "authorName": "User 3",
+   "comments": [
+    {
+     "userComment": {
+      "text": "\tSuper App, sehr hilfreich.",
+      "lastModified": {
+       "seconds": "1765573000",
+       "nanos": 123000000
+      },
+      "starRating": 3,
+      "reviewerLanguage": "de",
+      "device": "beyond1",
+      "androidOsVersion": 35,
+      "appVersionCode": 51200,
+      "appVersionName": "5.12.0",
+      "thumbsUpCount": 2,
+      "thumbsDownCount": 0,
+      "deviceMetadata": {
+       "productName": "Galaxy S10 (beyond1)",
+       "manufacturer": "Samsung",
+       "deviceClass": "phone",
+       "screenWidthPx": 1080,
+       "screenHeightPx": 2400,
+       "nativePlatform": "arm64-v8a,armeabi-v7a,armeabi",
+       "screenDensityDpi": 420,
+       "glEsVersion": 196610,
+       "cpuModel": "SM7125",
+       "cpuMake": "Qualcomm",
+       "ramMb": 5632
+      }
+     }
+    }
+   ]
+  },
+  {
+   "reviewId": "gp:AOqpTO0pzlQY1wWmzAmka3p744b8VKkqLencZSDFf8J61Yx-zfSAN2cW7GfP6R7o425U85hfj_ej4JkeiqoKRTdxTb",
+   "authorName": "User 4",
+   "comments": [
+    {
+     "userComment": {
+      "text": "\tLove the 10-minute format.",
+      "lastModified": {
+       "seconds": "1765564000",
+       "nanos": 123000000
+      },
+      "starRating": 1,
+      "reviewerLanguage": "fr",
+      "device": "beyond1",
+      "androidOsVersion": 34,
+      "appVersionCode": 51101,
+      "appVersionName": "5.11.1",
+      "thumbsUpCount": 4,
+      "thumbsDownCount": 0,
+      "deviceMetadata": {
+       "productName": "Galaxy S10 (beyond1)",
+       "manufacturer": "Samsung",
+       "deviceClass": "phone",
+       "screenWidthPx": 1080,
+       "screenHeightPx": 2400,
+       "nativePlatform": "arm64-v8a,armeabi-v7a,armeabi",
+       "screenDensityDpi": 420,
+       "glEsVersion": 196610,
+       "cpuModel": "SM7125",
+       "cpuMake": "Qualcomm",
+       "ramMb": 5632
+      }
+     }
+    }
+   ]
+  },
+  {
+   "reviewId": "gp:AOqpTOxCw9Atmx1c_ci3_DxrzV7QDyDK2R7XGhwpb6prwj1gK8CGscIFDfZCTeQ8Ob7gvVOUnNDnwyZJfNmPFs2vIr",
+   "authorName": "User 5",
+   "comments": [
+    {
+     "userComment": {
+      "text": "\tToo expensive for what it is.",
+      "lastModified": {
+       "seconds": "1765555000",
+       "nanos": 123000000
+      },
+      "starRating": 4,
+      "reviewerLanguage": "de",
+      "device": "beyond1",
+      "androidOsVersion": 30,
+      "appVersionCode": 51101,
+      "appVersionName": "5.11.1",
+      "thumbsUpCount": 1,
+      "thumbsDownCount": 0,
+      "deviceMetadata": {
+       "productName": "Galaxy S10 (beyond1)",
+       "manufacturer": "Samsung",
+       "deviceClass": "phone",
+       "screenWidthPx": 1080,
+       "screenHeightPx": 2400,
+       "nativePlatform": "arm64-v8a,armeabi-v7a,armeabi",
+       "screenDensityDpi": 420,
+       "glEsVersion": 196610,
+       "cpuModel": "SM7125",
+       "cpuMake": "Qualcomm",
+       "ramMb": 5632
+      }
+     }
+    }
+   ]
+  },
+  {
+   "reviewId": "gp:AOqpTOWi973ipfLj5f7wrD-pX_bthrjjBYKe0_e8_5CLlczfnv8s2qt6ingdPYoPXYb9jkMYlduWmBQjFGlQ_NBk89",
+   "authorName": "User 6",
+   "comments": [
+    {
+     "userComment": {
+      "text": "\tToo expensive for what it is.",
+      "lastModified": {
+       "seconds": "1765546000",
+       "nanos": 123000000
+      },
+      "starRating": 4,
+      "reviewerLanguage": "en",
+      "device": "OP5154L1",
+      "androidOsVersion": 35,
+      "appVersionCode": 51200,
+      "appVersionName": "5.12.0",
+      "thumbsUpCount": 5,
+      "thumbsDownCount": 0,
+      "deviceMetadata": {
+       "productName": "OnePlus Nord (OP5154L1)",
+       "manufacturer": "OnePlus",
+       "deviceClass": "phone",
+       "screenWidthPx": 1080,
+       "screenHeightPx": 2400,
+       "nativePlatform": "arm64-v8a,armeabi-v7a,armeabi",
+       "screenDensityDpi": 420,
+       "glEsVersion": 196610,
+       "cpuModel": "SM7125",
+       "cpuMake": "Qualcomm",
+       "ramMb": 5632
+      }
+     }
+    },
+    {
+     "developerComment": {
+      "text": "Thanks for your feedback. Please contact support@example.com so we can look into this.",
+      "lastModified": {
+       "seconds": "1765549600",
+       "nanos": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "reviewId": "gp:AOqpTOGTTmKfP1cw54m2nHMabhKUeWJUA058lEdkk6JdhZ2OcTiSJHVnk4P7mzi-4KF3pgDLdCiFW84jX3_L8s0qpN",
+   "authorName": "User 7",
+   "comments": [
+    {
+     "userComment": {
+      "text": "\tAudio stops after a few minutes.",
+      "lastModified": {
+       "seconds": "1765537000",
+       "nanos": 123000000
+      },
+      "starRating": 4,
+      "reviewerLanguage": "en",
+      "device": "a52q",
+      "androidOsVersion": 30,
+      "appVersionCode": 51102,
+      "appVersionName": "5.11.2",
+      "thumbsUpCount": 3,
+      "thumbsDownCount": 0,
+      "deviceMetadata": {
+       "productName": "Galaxy A52 (a52q)",
+       "manufacturer": "Samsung",
+       "deviceClass": "phone",
+       "screenWidthPx": 1080,
+       "screenHeightPx": 2400,
+       "nativePlatform": "arm64-v8a,armeabi-v7a,armeabi",
+       "screenDensityDpi": 420,
+       "glEsVersion": 196610,
+       "cpuModel": "SM7125",
+       "cpuMake": "Qualcomm",
+       "ramMb": 5632
+      }
+     }
+    }
+   ]
+  },
+  {
+   "reviewId": "gp:AOqpTOOzA70GYu-4GaiQk4_PDeUnB0LcO7PT-li198f6SxYRIj1riAkm_T59sqw6pYexd0Fo8wxT-EQqM4M6BS0TJ8",
+   "authorName": "User 8",
+   "comments": [
+    {
+     "userComment": {
+      "text": "\tSeit dem letzten Update stuerzt die App beim Abspielen der Audio-Zusammenfassung regelmaessig ab. Customer support answered quickly but the problem is still not fixed after reinstalling the app. Otherwise the selection of books and articles is excellent and the summaries are well written. The offline mode also lost all my downloaded summaries twice this month, which is very frustrating on flights.",
+      "lastModified": {
+       "seconds": "1765528000",
+       "nanos": 123000000
+      },
+      "starRating": 1,
+      "reviewerLanguage": "de",
+      "device": "OP5154L1",
+      "androidOsVersion": 30,
+      "appVersionCode": 51101,
+      "appVersionName": "5.11.1",
+      "thumbsUpCount": 2,
+      "thumbsDownCount": 0,
+      "deviceMetadata": {
+       "productName": "OnePlus Nord (OP5154L1)",
+       "manufacturer": "OnePlus",
+       "deviceClass": "phone",
+       "screenWidthPx": 1080,
+       "screenHeightPx": 2400,
+       "nativePlatform": "arm64-v8a,armeabi-v7a,armeabi",
+       "screenDensityDpi": 420,
+       "glEsVersion": 196610,
+       "cpuModel": "SM7125",
+       "cpuMake": "Qualcomm",
+       "ramMb": 5632
+      }
+     }
+    },
+    {
+     "developerComment": {
+      "text": "Thanks for your feedback. Please contact support@example.com so we can look into this.",
+      "lastModified": {
+       "seconds": "1765531600",
+       "nanos": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "reviewId": "gp:AOqpTO_EIekdL3MM4VmDFpHltv3Sf0XVWKwe-Sd7g6gB7kUJ4sm2g6mZx9NewtllCyjBG-kdtcYgRMFn4EuQLlp1WZ",
+   "authorName": "User 9",
+   "comments": [
+    {
+     "userComment": {
+      "text": "\tThe offline mode also lost all my downloaded summaries twice this month, which is very frustrating on flights. Please bring back the option to change the font size in the reader, the new default is too small for me. Seit dem letzten Update stuerzt die App beim Abspielen der Audio-Zusammenfassung regelmaessig ab. I have been a subscriber for three years and generally like the content a lot.",
+      "lastModified": {
+       "seconds": "1765519000",
+       "nanos": 123000000
+      },
+      "starRating": 5,
+      "reviewerLanguage": "de",
+      "device": "beyond1",
+      "androidOsVersion": 34,
+      "appVersionCode": 51101,
+      "appVersionName": "5.11.1",
+      "thumbsUpCount": 5,
+      "thumbsDownCount": 0,
+      "deviceMetadata": {
+       "productName": "Galaxy S10 (beyond1)",
+       "manufacturer": "Samsung",
+       "deviceClass": "phone",
+       "screenWidthPx": 1080,
+       "screenHeightPx": 2400,
+       "nativePlatform": "arm64-v8a,armeabi-v7a,armeabi",
+       "screenDensityDpi": 420,
+       "glEsVersion": 196610,
+       "cpuModel": "SM7125",
+       "cpuMake": "Qualcomm",
+       "ramMb": 5632
+      }
+     }
+    }
+   ]
+  },
+  {
+   "reviewId": "gp:AOqpTOrO7JScyuLyBhP6vhwvNd8DpcI7m0ORFEm-OMeRx6v1T1M_0jEvb44euMvtHyjYP6LbCGqfQaIabdqSAjSQgW",
+   "authorName": "User 10",
+   "comments": [
+    {
+     "userComment": {
+      "text": "\tLove the 10-minute format.",
+      "lastModified": {
+       "seconds": "1765510000",
+       "nanos": 123000000
+      },
+      "starRating": 3,
+      "reviewerLanguage": "es",
+      "device": "beyond1",
+      "androidOsVersion": 35,
+      "appVersionCode": 51200,
+      "appVersionName": "5.12.0",
+      "thumbsUpCount": 2,
+      "thumbsDownCount": 0,
+      "deviceMetadata": {
+       "productName": "Galaxy S10 (beyond1)",
+       "manufacturer": "Samsung",
+       "deviceClass": "phone",
+       "screenWidthPx": 1080,
+       "screenHeightPx": 2400,
+       "nativePlatform": "arm64-v8a,armeabi-v7a,armeabi",
+       "screenDensityDpi": 420,
+       "glEsVersion": 196610,
+       "cpuModel": "SM7125",
+       "cpuMake": "Qualcomm",
+       "ramMb": 5632
+      }
+     }
+    }
+   ]
+  },
+  {
+   "reviewId": "gp:AOqpTOWhGQ1OI85uN5cFm6DH9z2N_4JKpSIQjpwl63MOb35d0r6z1Mo2ogvT8ILKL3MvQHqP0t2GkntNbT9cNsvOjc",
+   "authorName": "User 11",
+   "comments": [
+    {
+     "userComment": {
+      "text": "\tGreat summaries, I use it every day.",
+      "lastModified": {
+       "seconds": "1765501000",
+       "nanos": 123000000
+      },
+      "starRating": 3,
+      "reviewerLanguage": "es",
+      "device": "oriole",
+      "androidOsVersion": 33,
+      "appVersionCode": 51200,
+      "appVersionName": "5.12.0",
+      "thumbsUpCount": 4,
+      "thumbsDownCount": 0,
+      "deviceMetadata": {
+       "productName": "Pixel 6 (oriole)",
+       "manufacturer": "Google",
+       "deviceClass": "phone",
+       "screenWidthPx": 1080,
+       "screenHeightPx": 2400,
+       "nativePlatform": "arm64-v8a,armeabi-v7a,armeabi",
+       "screenDensityDpi": 420,
+       "glEsVersion": 196610,
+       "cpuModel": "SM7125",
+       "cpuMake": "Qualcomm",
+       "ramMb": 5632
+      }
+     }
+    }
+   ]
+  },
+  {
+   "reviewId": "gp:AOqpTOXSzISDLbw16rUvnpKGTUGKi42_41ibOs3Ok_nFcyHAambRglpPA-3WQwdtJyF3C6Jo2z1lOzCpV6uL3Nf3zK",
+   "authorName": "User 12",
+   "comments": [
+    {
+     "userComment": {
+      "text": "\tPlease bring back the option to change the font size in the reader, the new default is too small for me. Customer support answered quickly but the problem is still not fixed after reinstalling the app.",
+      "lastModified": {
+       "seconds": "1765492000",
+       "nanos": 123000000
+      },
+      "starRating": 2,
+      "reviewerLanguage": "en",
+      "device": "beyond1",
+      "androidOsVersion": 34,
+      "appVersionCode": 51200,
+      "appVersionName": "5.12.0",
+      "thumbsUpCount": 2,
+      "thumbsDownCount": 0,
+      "deviceMetadata": {
+       "productName": "Galaxy S10 (beyond1)",
+       "manufacturer": "Samsung",
+       "deviceClass": "phone",
+       "screenWidthPx": 1080,
+       "screenHeightPx": 2400,
+       "nativePlatform": "arm64-v8a,armeabi-v7a,armeabi",
+       "screenDensityDpi": 420,
+       "glEsVersion": 196610,
+       "cpuModel": "SM7125",
+       "cpuMake": "Qualcomm",
+       "ramMb": 5632
+      }
+     }
+    }
+   ]
+  },
+  {
+   "reviewId": "gp:AOqpTOOYssSeNSgZWTJW-75poT4I84mjHtJn75EHvkJLx7F5Yp8TH5NrKWFf44Uuvkx0rGqIqMxkgTqKSsnyQKnwqQ",
+   "authorName": "User 13",
+   "comments": [
+    {
+     "userComment": {
+      "text": "\tLogin does not work since the update.",
+      "lastModified": {
+       "seconds": "1765483000",
+       "nanos": 123000000
+      },
+      "starRating": 3,
+      "reviewerLanguage": "es",
+      "device": "beyond1",
+      "androidOsVersion": 33,
+      "appVersionCode": 51200,
+      "appVersionName": "5.12.0",
+      "thumbsUpCount": 0,
+      "thumbsDownCount": 0,
+      "deviceMetadata": {
+       "productName": "Galaxy S10 (beyond1)",
+       "manufacturer": "Samsung",
+       "deviceClass": "phone",
+       "screenWidthPx": 1080,
+       "screenHeightPx": 2400,
+       "nativePlatform": "arm64-v8a,armeabi-v7a,armeabi",
+       "screenDensityDpi": 420,
+       "glEsVersion": 196610,
+       "cpuModel": "SM7125",
+       "cpuMake": "Qualcomm",
+       "ramMb": 5632
+      }
+     }
+    }
+   ]
+  },
+  {
+   "reviewId": "gp:AOqpTObr_YcRTJlMErQwTUXV4F0ue4k5den8Yv47kw1UZRgG9vNPkKUi5S3Lc5sD1GyvexKvcDoMqSREk8R85AKCgb",
+   "authorName": "User 14",
+   "comments": [
+    {
+     "userComment": {
+      "text": "\tCustomer support answered quickly but the problem is still not fixed after reinstalling the app. Otherwise the selection of books and articles is excellent and the summaries are well written.",
+      "lastModified": {
+       "seconds": "1765474000",
+       "nanos": 123000000
+      },
+      "starRating": 3,
+      "reviewerLanguage": "en",
+      "device": "OP5154L1",
+      "androidOsVersion": 34,
+      "appVersionCode": 51101,
+      "appVersionName": "5.11.1",
+      "thumbsUpCount": 2,
+      "thumbsDownCount": 0,
+      "deviceMetadata": {
+       "productName": "OnePlus Nord (OP5154L1)",
+       "manufacturer": "OnePlus",
+       "deviceClass": "phone",
+       "screenWidthPx": 1080,
+       "screenHeightPx": 2400,
+       "nativePlatform": "arm64-v8a,armeabi-v7a,armeabi",
+       "screenDensityDpi": 420,
+       "glEsVersion": 196610,
+       "cpuModel": "SM7125",
+       "cpuMake": "Qualcomm",
+       "ramMb": 5632
+      }
+     }
+    },
+    {
+     "developerComment": {
+      "text": "Thanks for your feedback. Please contact support@example.com so we can look into this.",
+      "lastModified": {
+       "seconds": "1765477600",
+       "nanos": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "reviewId": "gp:AOqpTO-CeSl2Ate1XKuICx8FxvgCtIseNqRFtrW79XRI6ElZFZFony8gEYktGqiPv3z4xrX--viK2K3XlpNKpln52V",
+   "authorName": "User 15",
+   "comments": [
+    {
+     "userComment": {
+      "text": "\tI have been a subscriber for three years and generally like the content a lot. The offline mode also lost all my downloaded summaries twice this month, which is very frustrating on flights. Since the last update the app freezes when I switch between the library and the reading view. Customer support answered quickly but the problem is still not fixed after reinstalling the app. Otherwise the selection of books and articles is excellent and the summaries are well written.",
+      "lastModified": {
+       "seconds": "1765465000",
+       "nanos": 123000000
+      },
+      "starRating": 4,
+      "reviewerLanguage": "fr",
+      "device": "a52q",
+      "androidOsVersion": 35,
+      "appVersionCode": 51200,
+      "appVersionName": "5.12.0",
+      "thumbsUpCount": 0,
+      "thumbsDownCount": 0,
+      "deviceMetadata": {
+       "productName": "Galaxy A52 (a52q)",
+       "manufacturer": "Samsung",
+       "deviceClass": "phone",
+       "screenWidthPx": 1080,
+       "screenHeightPx": 2400,
+       "nativePlatform": "arm64-v8a,armeabi-v7a,armeabi",
+       "screenDensityDpi": 420,
+       "glEsVersion": 196610,
+       "cpuModel": "SM7125",
+       "cpuMake": "Qualcomm",
+       "ramMb": 5632
+      }
+     }
+    },
+    {
+     "developerComment": {
+      "text": "Thanks for your feedback. Please contact support@example.com so we can look into this.",
+      "lastModified": {
+       "seconds": "1765468600",
+       "nanos": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "reviewId": "gp:AOqpTOUDS4EQIeuuxET5vv4JRuyojfODX-xPhh5bk_ZPRJ5W4LosIlmUWucPZRe-Duv7QLIny900JQoJ57sQXQ3HPT",
+   "authorName": "User 16",
+   "comments": [
+    {
+     "userComment": {
+      "text": "\tSeit dem letzten Update stuerzt die App beim Abspielen der Audio-Zusammenfassung regelmaessig ab. I have been a subscriber for three years and generally like the content a lot. The offline mode also lost all my downloaded summaries twice this month, which is very frustrating on flights. Otherwise the selection of books and articles is excellent and the summaries are well written.",
+      "lastModified": {
+       "seconds": "1765456000",
+       "nanos": 123000000
+      },
+      "starRating": 1,
+      "reviewerLanguage": "en",
+      "device": "beyond1",
+      "androidOsVersion": 35,
+      "appVersionCode": 51101,
+      "appVersionName": "5.11.1",
+      "thumbsUpCount": 2,
+      "thumbsDownCount": 0,
+      "deviceMetadata": {
+       "productName": "Galaxy S10 (beyond1)",
+       "manufacturer": "Samsung",
+       "deviceClass": "phone",
+       "screenWidthPx": 1080,
+       "screenHeightPx": 2400,
+       "nativePlatform": "arm64-v8a,armeabi-v7a,armeabi",
+       "screenDensityDpi": 420,
+       "glEsVersion": 196610,
+       "cpuModel": "SM7125",
+       "cpuMake": "Qualcomm",
+       "ramMb": 5632
+      }
+     }
+    }
+   ]
+  },
+  {
+   "reviewId": "gp:AOqpTOjQmLVTVrFDKFha1D-lm9fzm6JHU4197arSooszQvNoe7Pi5fSMGlx1fUpoYU-7-n-CLy6ebtGGk-8kBN3Rhu",
+   "authorName": "User 17",
+   "comments": [
+    {
+     "userComment": {
+      "text": "\tAudio stops after a few minutes.",
+      "lastModified": {
+       "seconds": "1765447000",
+       "nanos": 123000000
+      },
+      "starRating": 2,
+      "reviewerLanguage": "en",
+      "device": "beyond1",
+      "androidOsVersion": 34,
+      "appVersionCode": 51101,
+      "appVersionName": "5.11.1",
+      "thumbsUpCount": 0,
+      "thumbsDownCount": 0,
+      "deviceMetadata": {
+       "productName": "Galaxy S10 (beyond1)",
+       "manufacturer": "Samsung",
+       "deviceClass": "phone",
+       "screenWidthPx": 1080,
+       "screenHeightPx": 2400,
+       "nativePlatform": "arm64-v8a,armeabi-v7a,armeabi",
+       "screenDensityDpi": 420,
+       "glEsVersion": 196610,
+       "cpuModel": "SM7125",
+       "cpuMake": "Qualcomm",
+       "ramMb": 5632
+      }
+     }
+    },
+    {
+     "developerComment": {
+      "text": "Thanks for your feedback. Please contact support@example.com so we can look into this.",
+      "lastModified": {
+       "seconds": "1765450600",
+       "nanos": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "reviewId": "gp:AOqpTOjPQMyvruSZzFFERq86TRpoUymr_m8CvqO1nD8hdG9VwSfEOYC4o1T0a08HRap9woW6rth9Yfjmcmka_o9sjk",
+   "authorName": "User 18",
+   "comments": [
+    {
+     "userComment": {
+      "text": "\tI have been a subscriber for three years and generally like the content a lot. Seit dem letzten Update stuerzt die App beim Abspielen der Audio-Zusammenfassung regelmaessig ab. Otherwise the selection of books and articles is excellent and the summaries are well written. Since the last update the app freezes when I switch between the library and the reading view.",
+      "lastModified": {
+       "seconds": "1765438000",
+       "nanos": 123000000
+      },
+      "starRating": 3,
+      "reviewerLanguage": "en",
+      "device": "beyond1",
+      "androidOsVersion": 35,
+      "appVersionCode": 51101,
+      "appVersionName": "5.11.1",
+      "thumbsUpCount": 4,
+      "thumbsDownCount": 0,
+      "deviceMetadata": {
+       "productName": "Galaxy S10 (beyond1)",
+       "manufacturer": "Samsung",
+       "deviceClass": "phone",
+       "screenWidthPx": 1080,
+       "screenHeightPx": 2400,
+       "nativePlatform": "arm64-v8a,armeabi-v7a,armeabi",
+       "screenDensityDpi": 420,
+       "glEsVersion": 196610,
+       "cpuModel": "SM7125",
+       "cpuMake": "Qualcomm",
+       "ramMb": 5632
+      }
+     }
+    }
+   ]
+  },
+  {
+   "reviewId": "gp:AOqpTOKs4g9bZiiRNefGcdGM0q8MRAU089ZkpkHLdEW1WEy-XlEBmNqk6-R7iYOqU6gXBrlYWz2pLzMXR9pfAhxe5i",
+   "authorName": "User 19",
+   "comments": [
+    {
+     "userComment": {
+      "text": "\tToo expensive for what it is.",
+      "lastModified": {
+       "seconds": "1765429000",
+       "nanos": 123000000
+      },
+      "starRating": 2,
+      "reviewerLanguage": "en",
+      "device": "OP5154L1",
+      "androidOsVersion": 30,
+      "appVersionCode": 51102,
+      "appVersionName": "5.11.2",
+      "thumbsUpCount": 2,
+      "thumbsDownCount": 0,
+      "deviceMetadata": {
+       "productName": "OnePlus Nord (OP5154L1)",
+       "manufacturer": "OnePlus",
+       "deviceClass": "phone",
+       "screenWidthPx": 1080,
+       "screenHeightPx": 2400,
+       "nativePlatform": "arm64-v8a,armeabi-v7a,armeabi",
+       "screenDensityDpi": 420,
+       "glEsVersion": 196610,
+       "cpuModel": "SM7125",
+       "cpuMake": "Qualcomm",
+       "ramMb": 5632
+      }
+     }
+    }
+   ]
+  },
+  {
+   "reviewId": "gp:AOqpTO7nUznPlvccR9T6v18bfK5uJOHZTVp4Oa_L5H6Q16H7nCygAbJF2sIHI8Ek0XR1vw5wwKRsPWyQcACm72wdf6",
+   "authorName": "User 20",
+   "comments": [
+    {
+     "userComment": {
+      "text": "\tPlease bring back the option to change the font size in the reader, the new default is too small for me. Customer support answered quickly but the problem is still not fixed after reinstalling the app. Otherwise the selection of books and articles is excellent and the summaries are well written. I have been a subscriber for three years and generally like the content a lot.",
+      "lastModified": {
+       "seconds": "1765420000",
+       "nanos": 123000000
+      },
+      "starRating": 3,
+      "reviewerLanguage": "fr",
+      "device": "beyond1",
+      "androidOsVersion": 33,
+      "appVersionCode": 51101,
+      "appVersionName": "5.11.1",
+      "thumbsUpCount": 0,
+      "thumbsDownCount": 0,
+      "deviceMetadata": {
+       "productName": "Galaxy S10 (beyond1)",
+       "manufacturer": "Samsung",
+       "deviceClass": "phone",
+       "screenWidthPx": 1080,
+       "screenHeightPx": 2400,
+       "nativePlatform": "arm64-v8a,armeabi-v7a,armeabi",
+       "screenDensityDpi": 420,
+       "glEsVersion": 196610,
+       "cpuModel": "SM7125",
+       "cpuMake": "Qualcomm",
+       "ramMb": 5632
+      }
+     }
+    }
+   ]
+  },
+  {
+   "reviewId": "gp:AOqpTOCeaIME5GfFz4dbHRldopemSc0mjHW2-Gswo10TmwX8ecmS7H01RxfgaqK5vLYGiwFJYb9aqmBbYP9fayepkw",
+   "authorName": "User 21",
+   "comments": [
+    {
+     "userComment": {
+      "text": "\tLogin does not work since the update.",
+      "lastModified": {
+       "seconds": "1765411000",
+       "nanos": 123000000
+      },
+      "starRating": 1,
+      "reviewerLanguage": "en",
+      "device": "oriole",
+      "androidOsVersion": 35,
+      "appVersionCode": 51101,
+      "appVersionName": "5.11.1",
+      "thumbsUpCount": 4,
+      "thumbsDownCount": 0,
+      "deviceMetadata": {
+       "productName": "Pixel 6 (oriole)",
+       "manufacturer": "Google",
+       "deviceClass": "phone",
+       "screenWidthPx": 1080,
+       "screenHeightPx": 2400,
+       "nativePlatform": "arm64-v8a,armeabi-v7a,armeabi",
+       "screenDensityDpi": 420,
+       "glEsVersion": 196610,
+       "cpuModel": "SM7125",
+       "cpuMake": "Qualcomm",
+       "ramMb": 5632
+      }
+     }
+    }
+   ]
+  },
+  {
+   "reviewId": "gp:AOqpTO8oavo0FcSCh1lTZqdwf-rg__6VtVR_XHEJGA0RdITBb6vH9_CA0BCjkC3WNMTeYgtiyKvz6fcmKELzww8HBV",
+   "authorName": "User 22",
+   "comments": [
+    {
+     "userComment": {
+      "text": "\tLove the 10-minute format.",
+      "lastModified": {
+       "seconds": "1765402000",
+       "nanos": 123000000
+      },
+      "starRating": 3,
+      "reviewerLanguage": "de",
+      "device": "beyond1",
+      "androidOsVersion": 35,
+      "appVersionCode": 51102,
+      "appVersionName": "5.11.2",
+      "thumbsUpCount": 3,
+      "thumbsDownCount": 0,
+      "deviceMetadata": {
+       "productName": "Galaxy S10 (beyond1)",
+       "manufacturer": "Samsung",
+       "deviceClass": "phone",
+       "screenWidthPx": 1080,
+       "screenHeightPx": 2400,
+       "nativePlatform": "arm64-v8a,armeabi-v7a,armeabi",
+       "screenDensityDpi": 420,
+       "glEsVersion": 196610,
+       "cpuModel": "SM7125",
+       "cpuMake": "Qualcomm",
+       "ramMb": 5632
+      }
+     }
+    },
+    {
+     "developerComment": {
+      "text": "Thanks for your feedback. Please contact support@example.com so we can look into this.",
+      "lastModified": {
+       "seconds": "1765405600",
+       "nanos": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "reviewId": "gp:AOqpTO8iFJjEWoCaSyJmUexqxRKsGM3dJrypDi5_dtw3XwKlfJKiTwTxouNLAn4uiNQLX350NDLtLpxBl0xKfVwVRi",
+   "authorName": "User 23",
+   "comments": [
+    {
+     "userComment": {
+      "text": "\tToo expensive for what it is.",
+      "lastModified": {
+       "seconds": "1765393000",
+       "nanos": 123000000
+      },
+      "starRating": 1,
+      "reviewerLanguage": "de",
+      "device": "beyond1",
+      "androidOsVersion": 30,
+      "appVersionCode": 51101,
+      "appVersionName": "5.11.1",
+      "thumbsUpCount": 1,
+      "thumbsDownCount": 0,
+      "deviceMetadata": {
+       "productName": "Galaxy S10 (beyond1)",
+       "manufacturer": "Samsung",
+       "deviceClass": "phone",
+       "screenWidthPx": 1080,
+       "screenHeightPx": 2400,
+       "nativePlatform": "arm64-v8a,armeabi-v7a,armeabi",
+       "screenDensityDpi": 420,
+       "glEsVersion": 196610,
+       "cpuModel": "SM7125",
+       "cpuMake": "Qualcomm",
+       "ramMb": 5632
+      }
+     }
+    },
+    {
+     "developerComment": {
+      "text": "Thanks for your feedback. Please contact support@example.com so we can look into this.",
+      "lastModified": {
+       "seconds": "1765396600",
+       "nanos": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "reviewId": "gp:AOqpTOJugf-Z6NRmAyqwq4q3RmpZ9oWyol_fpwjyuOZXD7a4lI0-RmegT2wJ59z1EuKNftVFzq3NBMhcc5vy7TsD9N",
+   "authorName": "User 24",
+   "comments": [
+    {
+     "userComment": {
+      "text": "\tCan't sync my library between phone and tablet.",
+      "lastModified": {
+       "seconds": "1765384000",
+       "nanos": 123000000
+      },
+      "starRating": 2,
+      "reviewerLanguage": "de",
+      "device": "oriole",
+      "androidOsVersion": 34,
+      "appVersionCode": 51200,
+      "appVersionName": "5.12.0",
+      "thumbsUpCount": 3,
+      "thumbsDownCount": 0,
+      "deviceMetadata": {
+       "productName": "Pixel 6 (oriole)",
+       "manufacturer": "Google",
+       "deviceClass": "phone",
+       "screenWidthPx": 1080,
+       "screenHeightPx": 2400,
+       "nativePlatform": "arm64-v8a,armeabi-v7a,armeabi",
+       "screenDensityDpi": 420,
+       "glEsVersion": 196610,
+       "cpuModel": "SM7125",
+       "cpuMake": "Qualcomm",
+       "ramMb": 5632
+      }
+     }
+    },
+    {
+     "developerComment": {
+      "text": "Thanks for your feedback. Please contact support@example.com so we can look into this.",
+      "lastModified": {
+       "seconds": "1765387600",
+       "nanos": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "reviewId": "gp:AOqpTOa9s8M45oImFOCrNVfWUq27dzXX3yDZ52xAbajINXupZ6Oh_oxyOst6WmKRoPenOXvSx1Rx2X_WV_kRXo5GtB",
+   "authorName": "User 25",
+   "comments": [
+    {
+     "userComment": {
+      "text": "\tCrashes when I open a downloaded summary.",
+      "lastModified": {
+       "seconds": "1765375000",
+       "nanos": 123000000
+      },
+      "starRating": 2,
+      "reviewerLanguage": "en",
+      "device": "a52q",
+      "androidOsVersion": 34,
+      "appVersionCode": 51101,
+      "appVersionName": "5.11.1",
+      "thumbsUpCount": 2,
+      "thumbsDownCount": 0,
+      "deviceMetadata": {
+       "productName": "Galaxy A52 (a52q)",
+       "manufacturer": "Samsung",
+       "deviceClass": "phone",
+       "screenWidthPx": 1080,
+       "screenHeightPx": 2400,
+       "nativePlatform": "arm64-v8a,armeabi-v7a,armeabi",
+       "screenDensityDpi": 420,
+       "glEsVersion": 196610,
+       "cpuModel": "SM7125",
+       "cpuMake": "Qualcomm",
+       "ramMb": 5632
+      }
+     }
+    }
+   ]
+  },
+  {
+   "reviewId": "gp:AOqpTO14_VKDclEjckV6-OOiuF4b2NfmE5hsL4Peas2VRaaHsjVplliMR0HjQQfSpfy_Si1w5JLzjv6_pAL6tIyb2b",
+   "authorName": "User 26",
+   "comments": [
+    {
+     "userComment": {
+      "text": "\tSuper App, sehr hilfreich.",
+      "lastModified": {
+       "seconds": "1765366000",
+       "nanos": 123000000
+      },
+      "starRating": 5,
+      "reviewerLanguage": "fr",
+      "device": "OP5154L1",
+      "androidOsVersion": 35,
+      "appVersionCode": 51101,
+      "appVersionName": "5.11.1",
+      "thumbsUpCount": 3,
+      "thumbsDownCount": 0,
+      "deviceMetadata": {
+       "productName": "OnePlus Nord (OP5154L1)",
+       "manufacturer": "OnePlus",
+       "deviceClass": "phone",
+       "screenWidthPx": 1080,
+       "screenHeightPx": 2400,
+       "nativePlatform": "arm64-v8a,armeabi-v7a,armeabi",
+       "screenDensityDpi": 420,
+       "glEsVersion": 196610,
+       "cpuModel": "SM7125",
+       "cpuMake": "Qualcomm",
+       "ramMb": 5632
+      }
+     }
+    }
+   ]
+  },
+  {
+   "reviewId": "gp:AOqpTOrGFM6CPU46A2ZQmUjLugKvVGynd2LMAb9JQc4BBrP2Q9JdxLNNovmRwRSIBV4sbT04bLMRPxs2oRfjKfkDma",
+   "authorName": "User 27",
+   "comments": [
+    {
+     "userComment": {
+      "text": "\tLove the 10-minute format.",
+      "lastModified": {
+       "seconds": "1765357000",
+       "nanos": 123000000
+      },
+      "starRating": 5,
+      "reviewerLanguage": "de",
+      "device": "beyond1",
+      "androidOsVersion": 33,
+      "appVersionCode": 51102,
+      "appVersionName": "5.11.2",
+      "thumbsUpCount": 4,
+      "thumbsDownCount": 0,
+      "deviceMetadata": {
+       "productName": "Galaxy S10 (beyond1)",
+       "manufacturer": "Samsung",
+       "deviceClass": "phone",
+       "screenWidthPx": 1080,
+       "screenHeightPx": 2400,
+       "nativePlatform": "arm64-v8a,armeabi-v7a,armeabi",
+       "screenDensityDpi": 420,
+       "glEsVersion": 196610,
+       "cpuModel": "SM7125",
+       "cpuMake": "Qualcomm",
+       "ramMb": 5632
+      }
+     }
+    }
+   ]
+  },
+  {
+   "reviewId": "gp:AOqpTOJBuoQx1uW8JCIBhbFHyk12zKTjKnKaTpyIn3eHfL3O6HnWPBRBU-shVvQiPDq2iIhJ-6uH-VvUgNOdAFBfF8",
+   "authorName": "User 28",
+   "comments": [
+    {
+     "userComment": {
+      "text": "\tCustomer support answered quickly but the problem is still not fixed after reinstalling the app. Seit dem letzten Update stuerzt die App beim Abspielen der Audio-Zusammenfassung regelmaessig ab. The offline mode also lost all my downloaded summaries twice this month, which is very frustrating on flights.",
+      "lastModified": {
+       "seconds": "1765348000",
+       "nanos": 123000000
+      },
+      "starRating": 4,
+      "reviewerLanguage": "de",
+      "device": "a52q",
+      "androidOsVersion": 30,
+      "appVersionCode": 51200,
+      "appVersionName": "5.12.0",
+      "thumbsUpCount": 1,
+      "thumbsDownCount": 0,
+      "deviceMetadata": {
+       "productName": "Galaxy A52 (a52q)",
+       "manufacturer": "Samsung",
+       "deviceClass": "phone",
+       "screenWidthPx": 1080,
+       "screenHeightPx": 2400,
+       "nativePlatform": "arm64-v8a,armeabi-v7a,armeabi",
+       "screenDensityDpi": 420,
+       "glEsVersion": 196610,
+       "cpuModel": "SM7125",
+       "cpuMake": "Qualcomm",
+       "ramMb": 5632
+      }
+     }
+    }
+   ]
+  },
+  {
+   "reviewId": "gp:AOqpTO1oiJvPGWcFzI7knpL6BvZlmf7v-ZfTA0DdsBqAwnNae1_HSjLFd0v6KMRyJH3Qelhoypo5idJZRNTNV57o0P",
+   "authorName": "User 29",
+   "comments": [
+    {
+     "userComment": {
+      "text": "\tAudio stops after a few minutes.",
+      "lastModified": {
+       "seconds": "1765339000",
+       "nanos": 123000000
+      },
+      "starRating": 5,
+      "reviewerLanguage": "es",
+      "device": "oriole",
+      "androidOsVersion": 35,
+      "appVersionCode": 51200,
+      "appVersionName": "5.12.0",
+      "thumbsUpCount": 1,
+      "thumbsDownCount": 0,
+      "deviceMetadata": {
+       "productName": "Pixel 6 (oriole)",
+       "manufacturer": "Google",
+       "deviceClass": "phone",
+       "screenWidthPx": 1080,
+       "screenHeightPx": 2400,
+       "nativePlatform": "arm64-v8a,armeabi-v7a,armeabi",
+       "screenDensityDpi": 420,
+       "glEsVersion": 196610,
+       "cpuModel": "SM7125",
+       "cpuMake": "Qualcomm",
+       "ramMb": 5632
+      }
+     }
+    }
+   ]
+  },
+  {
+   "reviewId": "gp:AOqpTOFbpSLftyGmhWDz5fM7NRPBHcQZzvKhJCIZ4QLqPF7GV3y-Dw2WtbXjj5TEfl-09HLjxR1ZfCwt9_spxiXDoc",
+   "authorName": "User 30",
+   "comments": [
+    {
+     "userComment": {
+      "text": "\tSeit dem letzten Update stuerzt die App beim Abspielen der Audio-Zusammenfassung regelmaessig ab. The offline mode also lost all my downloaded summaries twice this month, which is very frustrating on flights. Otherwise the selection of books and articles is excellent and the summaries are well written.",
+      "lastModified": {
+       "seconds": "1765330000",
+       "nanos": 123000000
+      },
+      "starRating": 1,
+      "reviewerLanguage": "en",
+      "device": "beyond1",
+      "androidOsVersion": 34,
+      "appVersionCode": 51200,
+      "appVersionName": "5.12.0",
+      "thumbsUpCount": 5,
+      "thumbsDownCount": 0,
+      "deviceMetadata": {
+       "productName": "Galaxy S10 (beyond1)",
+       "manufacturer": "Samsung",
+       "deviceClass": "phone",
+       "screenWidthPx": 1080,
+       "screenHeightPx": 2400,
+       "nativePlatform": "arm64-v8a,armeabi-v7a,armeabi",
+       "screenDensityDpi": 420,
+       "glEsVersion": 196610,
+       "cpuModel": "SM7125",
+       "cpuMake": "Qualcomm",
+       "ramMb": 5632
+      }
+     }
+    }
+   ]
+  },
+  {
+   "reviewId": "gp:AOqpTOeiHcxtWWeotDtSY-nW_ELHdcC9AqZQrWpHCSSOuJvyMrmpRU3_oWtcWwnlQWAyEXocN-SqJesoVLq5BhafIs",
+   "authorName": "User 31",
+   "comments": [
+    {
+     "userComment": {
+      "text": "\tLogin does not work since the update.",
+      "lastModified": {
+       "seconds": "1765321000",
+       "nanos": 123000000
+      },
+      "starRating": 5,
+      "reviewerLanguage": "en",
+      "device": "a52q",
+      "androidOsVersion": 33,
+      "appVersionCode": 51102,
+      "appVersionName": "5.11.2",
+      "thumbsUpCount": 1,
+      "thumbsDownCount": 0,
+      "deviceMetadata": {
+       "productName": "Galaxy A52 (a52q)",
+       "manufacturer": "Samsung",
+       "deviceClass": "phone",
+       "screenWidthPx": 1080,
+       "screenHeightPx": 2400,
+       "nativePlatform": "arm64-v8a,armeabi-v7a,armeabi",
+       "screenDensityDpi": 420,
+       "glEsVersion": 196610,
+       "cpuModel": "SM7125",
+       "cpuMake": "Qualcomm",
+       "ramMb": 5632
+      }
+     }
+    },
+    {
+     "developerComment": {
+      "text": "Thanks for your feedback. Please contact support@example.com so we can look into this.",
+      "lastModified": {
+       "seconds": "1765324600",
+       "nanos": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "reviewId": "gp:AOqpTO-wswM9cU5JElCohNJrVwUJLr9D3V3UGMqaY0hkmeMGy_TGuA2Ll9ZMDaVlK8Ony8_hLxXvwvX5Fh47hciHTM",
+   "authorName": "User 32",
+   "comments": [
+    {
+     "userComment": {
+      "text": "\tCrashes when I open a downloaded summary.",
+      "lastModified": {
+       "seconds": "1765312000",
+       "nanos": 123000000
+      },
+      "starRating": 4,
+      "reviewerLanguage": "de",
+      "device": "a52q",
+      "androidOsVersion": 35,
+      "appVersionCode": 51200,
+      "appVersionName": "5.12.0",
+      "thumbsUpCount": 1,
+      "thumbsDownCount": 0,
+      "deviceMetadata": {
+       "productName": "Galaxy A52 (a52q)",
+       "manufacturer": "Samsung",
+       "deviceClass": "phone",
+       "screenWidthPx": 1080,
+       "screenHeightPx": 2400,
+       "nativePlatform": "arm64-v8a,armeabi-v7a,armeabi",
+       "screenDensityDpi": 420,
+       "glEsVersion": 196610,
+       "cpuModel": "SM7125",
+       "cpuMake": "Qualcomm",
+       "ramMb": 5632
+      }
+     }
+    }
+   ]
+  },
+  {
+   "reviewId": "gp:AOqpTO18e8mKyESP5WVbYQF2K3ZShoILxypj6B1O1TSMNMks0hx_8EWjzSzEyqeG8ivCrmnj_MdRm4pi1LY4b0_vHU",
+   "authorName": "User 33",
+   "comments": [
+    {
+     "userComment": {
+      "text": "\tLove the 10-minute format.",
+      "lastModified": {
+       "seconds": "1765303000",
+       "nanos": 123000000
+      },
+      "starRating": 2,
+      "reviewerLanguage": "de",
+      "device": "OP5154L1",
+      "androidOsVersion": 30,
+      "appVersionCode": 51101,
+      "appVersionName": "5.11.1",
+      "thumbsUpCount": 3,
+      "thumbsDownCount": 0,
+      "deviceMetadata": {
+       "productName": "OnePlus Nord (OP5154L1)",
+       "manufacturer": "OnePlus",
+       "deviceClass": "phone",
+       "screenWidthPx": 1080,
+       "screenHeightPx": 2400,
+       "nativePlatform": "arm64-v8a,armeabi-v7a,armeabi",
+       "screenDensityDpi": 420,
+       "glEsVersion": 196610,
+       "cpuModel": "SM7125",
+       "cpuMake": "Qualcomm",
+       "ramMb": 5632
+      }
+     }
+    }
+   ]
+  },
+  {
+   "reviewId": "gp:AOqpTOZHfE6GuZjv7yPDev_5W8ssUhLkDxGUbccai0CB8QWBcgnj2ws6gb7myNAvkmN9IrjpjhmYTeHzoRD-lh1zxE",
+   "authorName": "User 34",
+   "comments": [
+    {
+     "userComment": {
+      "text": "\tToo expensive for what it is.",
+      "lastModified": {
+       "seconds": "1765294000",
+       "nanos": 123000000
+      },
+      "starRating": 5,
+      "reviewerLanguage": "en",
+      "device": "oriole",
+      "androidOsVersion": 33,
+      "appVersionCode": 51101,
+      "appVersionName": "5.11.1",
+      "thumbsUpCount": 1,
+      "thumbsDownCount": 0,
+      "deviceMetadata": {
+       "productName": "Pixel 6 (oriole)",
+       "manufacturer": "Google",
+       "deviceClass": "phone",
+       "screenWidthPx": 1080,
+       "screenHeightPx": 2400,
+       "nativePlatform": "arm64-v8a,armeabi-v7a,armeabi",
+       "screenDensityDpi": 420,
+       "glEsVersion": 196610,
+       "cpuModel": "SM7125",
+       "cpuMake": "Qualcomm",
+       "ramMb": 5632
+      }
+     }
+    }
+   ]
+  },
+  {
+   "reviewId": "gp:AOqpTOXlM8QhXqLctcn1qvhl7P8GJ8YPwm0GTRZr06SoXK_qWoHA5jaVU_LQ32z29xAEZvBpYCAfcsnQNxnVIFml6r",
+   "authorName": "User 35",
+   "comments": [
+    {
+     "userComment": {
+      "text": "\tThe offline mode also lost all my downloaded summaries twice this month, which is very frustrating on flights. Customer support answered quickly but the problem is still not fixed after reinstalling the app. Since the last update the app freezes when I switch between the library and the reading view.",
+      "lastModified": {
+       "seconds": "1765285000",
+       "nanos": 123000000
+      },
+      "starRating": 3,
+      "reviewerLanguage": "de",
+      "device": "OP5154L1",
+      "androidOsVersion": 34,
+      "appVersionCode": 51101,
+      "appVersionName": "5.11.1",
+      "thumbsUpCount": 1,
+      "thumbsDownCount": 0,
+      "deviceMetadata": {
+       "productName": "OnePlus Nord (OP5154L1)",
+       "manufacturer": "OnePlus",
+       "deviceClass": "phone",
+       "screenWidthPx": 1080,
+       "screenHeightPx": 2400,
+       "nativePlatform": "arm64-v8a,armeabi-v7a,armeabi",
+       "screenDensityDpi": 420,
+       "glEsVersion": 196610,
+       "cpuModel": "SM7125",
+       "cpuMake": "Qualcomm",
+       "ramMb": 5632
+      }
+     }
+    }
+   ]
+  },
+  {
+   "reviewId": "gp:AOqpTOzCdcQbCVPuEwgGGNCGO14wPg8TaBm1MiR1NPkON-ZZhZt0lUF-a9qeABLO-TLJMgd6lh7GMWFluo2OMFBRVq",
+   "authorName": "User 36",
+   "comments": [
+    {
+     "userComment": {
+      "text": "\tAudio stops after a few minutes.",
+      "lastModified": {
+       "seconds": "1765276000",
+       "nanos": 123000000
+      },
+      "starRating": 3,
+      "reviewerLanguage": "es",
+      "device": "beyond1",
+      "androidOsVersion": 33,
+      "appVersionCode": 51102,
+      "appVersionName": "5.11.2",
+      "thumbsUpCount": 1,
+      "thumbsDownCount": 0,
+      "deviceMetadata": {
+       "productName": "Galaxy S10 (beyond1)",
+       "manufacturer": "Samsung",
+       "deviceClass": "phone",
+       "screenWidthPx": 1080,
+       "screenHeightPx": 2400,
+       "nativePlatform": "arm64-v8a,armeabi-v7a,armeabi",
+       "screenDensityDpi": 420,
+       "glEsVersion": 196610,
+       "cpuModel": "SM7125",
+       "cpuMake": "Qualcomm",
+       "ramMb": 5632
+      }
+     }
+    }
+   ]
+  },
+  {
+   "reviewId": "gp:AOqpTOz6ix91VOQHUN194XwtDQ9_O04FIhoBcrM3f9sxTGBU8-VJ_peqjGcwzeK645L-5oP-CNz0EALma6ruGc6q8u",
+   "authorName": "User 37",
+   "comments": [
+    {
+     "userComment": {
+      "text": "\tCan't sync my library between phone and tablet.",
+      "lastModified": {
+       "seconds": "1765267000",
+       "nanos": 123000000
+      },
+      "starRating": 1,
+      "reviewerLanguage": "en",
+      "device": "beyond1",
+      "androidOsVersion": 34,
+      "appVersionCode": 51101,
+      "appVersionName": "5.11.1",
+      "thumbsUpCount": 1,
+      "thumbsDownCount": 0,
+      "deviceMetadata": {
+       "productName": "Galaxy S10 (beyond1)",
+       "manufacturer": "Samsung",
+       "deviceClass": "phone",
+       "screenWidthPx": 1080,
+       "screenHeightPx": 2400,
+       "nativePlatform": "arm64-v8a,armeabi-v7a,armeabi",
+       "screenDensityDpi": 420,
+       "glEsVersion": 196610,
+       "cpuModel": "SM7125",
+       "cpuMake": "Qualcomm",
+       "ramMb": 5632
+      }
+     }
+    },
+    {
+     "developerComment": {
+      "text": "Thanks for your feedback. Please contact support@example.com so we can look into this.",
+      "lastModified": {
+       "seconds": "1765270600",
+       "nanos": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "reviewId": "gp:AOqpTONFV-R0NgZYPyb6YrN1FP56R-AG39WWQNxpx1fjyrl5RR0mobZalsQWpOt91k2BNDwSGHZiUkgSHlaEt5Ncxe",
+   "authorName": "User 38",
+   "comments": [
+    {
+     "userComment": {
+      "text": "\tI have been a subscriber for three years and generally like the content a lot. Customer support answered quickly but the problem is still not fixed after reinstalling the app.",
+      "lastModified": {
+       "seconds": "1765258000",
+       "nanos": 123000000
+      },
+      "starRating": 3,
+      "reviewerLanguage": "en",
+      "device": "oriole",
+      "androidOsVersion": 34,
+      "appVersionCode": 51200,
+      "appVersionName": "5.12.0",
+      "thumbsUpCount": 4,
+      "thumbsDownCount": 0,
+      "deviceMetadata": {
+       "productName": "Pixel 6 (oriole)",
+       "manufacturer": "Google",
+       "deviceClass": "phone",
+       "screenWidthPx": 1080,
+       "screenHeightPx": 2400,
+       "nativePlatform": "arm64-v8a,armeabi-v7a,armeabi",
+       "screenDensityDpi": 420,
+       "glEsVersion": 196610,
+       "cpuModel": "SM7125",
+       "cpuMake": "Qualcomm",
+       "ramMb": 5632
+      }
+     }
+    }
+   ]
+  },
+  {
+   "reviewId": "gp:AOqpTOZ4cvZYl5WJXWPwF2jhQUgAq7TFTpGm_tJocXIU1zLscbqqulb8BOs5efFpwOxgkDv5_FlYpKMVAIab2Na3JT",
+   "authorName": "User 39",
+   "comments": [
+    {
+     "userComment": {
+      "text": "\tCustomer support answered quickly but the problem is still not fixed after reinstalling the app. Otherwise the selection of books and articles is excellent and the summaries are well written. I have been a subscriber for three years and generally like the content a lot. Seit dem letzten Update stuerzt die App beim Abspielen der Audio-Zusammenfassung regelmaessig ab.",
+      "lastModified": {
+       "seconds": "1765249000",
+       "nanos": 123000000
+      },
+      "starRating": 3,
+      "reviewerLanguage": "de",
+      "device": "OP5154L1",
+      "androidOsVersion": 30,
+      "appVersionCode": 51102,
+      "appVersionName": "5.11.2",
+      "thumbsUpCount": 0,
+      "thumbsDownCount": 0,
+      "deviceMetadata": {
+       "productName": "OnePlus Nord (OP5154L1)",
+       "manufacturer": "OnePlus",
+       "deviceClass": "phone",
+       "screenWidthPx": 1080,
+       "screenHeightPx": 2400,
+       "nativePlatform": "arm64-v8a,armeabi-v7a,armeabi",
+       "screenDensityDpi": 420,
+       "glEsVersion": 196610,
+       "cpuModel": "SM7125",
+       "cpuMake": "Qualcomm",
+       "ramMb": 5632
+      }
+     }
+    }
+   ]
+  },
+  {
+   "reviewId": "gp:AOqpTOdh0x5z3oCxPAIFJtNlmLk4wyD8UcRylSmvBSPFAyKnasb0SUXcgYOXG7JlIgMZ_qtQeMkIYo_5qnTuo2VAof",
+   "authorName": "User 40",
+   "comments": [
+    {
+     "userComment": {
+      "text": "\tLove the 10-minute format.",
+      "lastModified": {
+       "seconds": "1765240000",
+       "nanos": 123000000
+      },
+      "starRating": 1,
+      "reviewerLanguage": "en",
+      "device": "a52q",
+      "androidOsVersion": 33,
+      "appVersionCode": 51200,
+      "appVersionName": "5.12.0",
+      "thumbsUpCount": 2,
+      "thumbsDownCount": 0,
+      "deviceMetadata": {
+       "productName": "Galaxy A52 (a52q)",
+       "manufacturer": "Samsung",
+       "deviceClass": "phone",
+       "screenWidthPx": 1080,
+       "screenHeightPx": 2400,
+       "nativePlatform": "arm64-v8a,armeabi-v7a,armeabi",
+       "screenDensityDpi": 420,
+       "glEsVersion": 196610,
+       "cpuModel": "SM7125",
+       "cpuMake": "Qualcomm",
+       "ramMb": 5632
+      }
+     }
+    }
+   ]
+  },
+  {
+   "reviewId": "gp:AOqpTOWKjRZhJJCDzbEh8TuyclR7LyuBeVR5UWS9tFc_dIhvdFaux86FFpNjhWwwuJgwczts_9AR4VdJjbTXUuPd1q",
+   "authorName": "User 41",
+   "comments": [
+    {
+     "userComment": {
+      "text": "\tThe offline mode also lost all my downloaded summaries twice this month, which is very frustrating on flights. Otherwise the selection of books and articles is excellent and the summaries are well written. Since the last update the app freezes when I switch between the library and the reading view. Customer support answered quickly but the problem is still not fixed after reinstalling the app. Please bring back the option to change the font size in the reader, the new default is too small for me.",
+      "lastModified": {
+       "seconds": "1765231000",
+       "nanos": 123000000
+      },
+      "starRating": 3,
+      "reviewerLanguage": "es",
+      "device": "OP5154L1",
+      "androidOsVersion": 34,
+      "appVersionCode": 51102,
+      "appVersionName": "5.11.2",
+      "thumbsUpCount": 3,
+      "thumbsDownCount": 0,
+      "deviceMetadata": {
+       "productName": "OnePlus Nord (OP5154L1)",
+       "manufacturer": "OnePlus",
+       "deviceClass": "phone",
+       "screenWidthPx": 1080,
+       "screenHeightPx": 2400,
+       "nativePlatform": "arm64-v8a,armeabi-v7a,armeabi",
+       "screenDensityDpi": 420,
+       "glEsVersion": 196610,
+       "cpuModel": "SM7125",
+       "cpuMake": "Qualcomm",
+       "ramMb": 5632
+      }
+     }
+    }
+   ]
+  },
+  {
+   "reviewId": "gp:AOqpTOURFSHVhXzCkKb589Vc0SXhVr6IdwxQNCZ1TMW8EPL9QA31vF2d9wsM2Rg9dKk0gYAAPAwao0uNT2gh2ujya0",
+   "authorName": "User 42",
+   "comments": [
+    {
+     "userComment": {
+      "text": "\tCustomer support answered quickly but the problem is still not fixed after reinstalling the app. Seit dem letzten Update stuerzt die App beim Abspielen der Audio-Zusammenfassung regelmaessig ab. Otherwise the selection of books and articles is excellent and the summaries are well written. Since the last update the app freezes when I switch between the library and the reading view. The offline mode also lost all my downloaded summaries twice this month, which is very frustrating on flights.",
+      "lastModified": {
+       "seconds": "1765222000",
+       "nanos": 123000000
+      },
+      "starRating": 4,
+      "reviewerLanguage": "en",
+      "device": "oriole",
+      "androidOsVersion": 33,
+      "appVersionCode": 51101,
+      "appVersionName": "5.11.1",
+      "thumbsUpCount": 0,
+      "thumbsDownCount": 0,
+      "deviceMetadata": {
+       "productName": "Pixel 6 (oriole)",
+       "manufacturer": "Google",
+       "deviceClass": "phone",
+       "screenWidthPx": 1080,
+       "screenHeightPx": 2400,
+       "nativePlatform": "arm64-v8a,armeabi-v7a,armeabi",
+       "screenDensityDpi": 420,
+       "glEsVersion": 196610,
+       "cpuModel": "SM7125",
+       "cpuMake": "Qualcomm",
+       "ramMb": 5632
+      }
+     }
+    },
+    {
+     "developerComment": {
+      "text": "Thanks for your feedback. Please contact support@example.com so we can look into this.",
+      "lastModified": {
+       "seconds": "1765225600",
+       "nanos": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "reviewId": "gp:AOqpTOPd5UMbzrGUxALS83LIhcvKExzkHW-4BZkYEdVEueAULjztyzZBILkssjcY6zAhW0NJlrOgg4w9fr66D9OhIw",
+   "authorName": "User 43",
+   "comments": [
+    {
+     "userComment": {
+      "text": "\tSince the last update the app freezes when I switch between the library and the reading view. The offline mode also lost all my downloaded summaries twice this month, which is very frustrating on flights. Please bring back the option to change the font size in the reader, the new default is too small for me. Seit dem letzten Update stuerzt die App beim Abspielen der Audio-Zusammenfassung regelmaessig ab. Otherwise the selection of books and articles is excellent and the summaries are well written.",
+      "lastModified": {
+       "seconds": "1765213000",
+       "nanos": 123000000
+      },
+      "starRating": 3,
+      "reviewerLanguage": "es",
+      "device": "beyond1",
+      "androidOsVersion": 35,
+      "appVersionCode": 51101,
+      "appVersionName": "5.11.1",
+      "thumbsUpCount": 5,
+      "thumbsDownCount": 0,
+      "deviceMetadata": {
+       "productName": "Galaxy S10 (beyond1)",
+       "manufacturer": "Samsung",
+       "deviceClass": "phone",
+       "screenWidthPx": 1080,
+       "screenHeightPx": 2400,
+       "nativePlatform": "arm64-v8a,armeabi-v7a,armeabi",
+       "screenDensityDpi": 420,
+       "glEsVersion": 196610,
+       "cpuModel": "SM7125",
+       "cpuMake": "Qualcomm",
+       "ramMb": 5632
+      }
+     }
+    },
+    {
+     "developerComment": {
+      "text": "Thanks for your feedback. Please contact support@example.com so we can look into this.",
+      "lastModified": {
+       "seconds": "1765216600",
+       "nanos": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "reviewId": "gp:AOqpTOfkLzrJW8otbiXY-ZeehadZftTNPK-AF9vo-j_XjycQG29EsyW6P6oBBawMpuhXhei8ruX-2a1vuzj5XQdMie",
+   "authorName": "User 44",
+   "comments": [
+    {
+     "userComment": {
+      "text": "\tCustomer support answered quickly but the problem is still not fixed after reinstalling the app. Otherwise the selection of books and articles is excellent and the summaries are well written. Since the last update the app freezes when I switch between the library and the reading view.",
+      "lastModified": {
+       "seconds": "1765204000",
+       "nanos": 123000000
+      },
+      "starRating": 3,
+      "reviewerLanguage": "de",
+      "device": "beyond1",
+      "androidOsVersion": 30,
+      "appVersionCode": 51102,
+      "appVersionName": "5.11.2",
+      "thumbsUpCount": 5,
+      "thumbsDownCount": 0,
+      "deviceMetadata": {
+       "productName": "Galaxy S10 (beyond1)",
+       "manufacturer": "Samsung",
+       "deviceClass": "phone",
+       "screenWidthPx": 1080,
+       "screenHeightPx": 2400,
+       "nativePlatform": "arm64-v8a,armeabi-v7a,armeabi",
+       "screenDensityDpi": 420,
+       "glEsVersion": 196610,
+       "cpuModel": "SM7125",
+       "cpuMake": "Qualcomm",
+       "ramMb": 5632
+      }
+     }
+    }
+   ]
+  },
+  {
+   "reviewId": "gp:AOqpTOGyMUHbg8M5qhuugsC0PsZWktp_5Kwk7SVr1zJKUrdooliyi4u50VXCQegKaVyNMI8GDyKNhTKxndfk4QQVDE",
+   "authorName": "User 45",
+   "comments": [
+    {
+     "userComment": {
+      "text": "\tSince the last update the app freezes when I switch between the library and the reading view. Otherwise the selection of books and articles is excellent and the summaries are well written. Customer support answered quickly but the problem is still not fixed after reinstalling the app. Seit dem letzten Update stuerzt die App beim Abspielen der Audio-Zusammenfassung regelmaessig ab. I have been a subscriber for three years and generally like the content a lot.",
+      "lastModified": {
+       "seconds": "1765195000",
+       "nanos": 123000000
+      },
+      "starRating": 4,
+      "reviewerLanguage": "en",
+      "device": "oriole",
+      "androidOsVersion": 34,
+      "appVersionCode": 51102,
+      "appVersionName": "5.11.2",
+      "thumbsUpCount": 3,
+      "thumbsDownCount": 0,
+      "deviceMetadata": {
+       "productName": "Pixel 6 (oriole)",
+       "manufacturer": "Google",
+       "deviceClass": "phone",
+       "screenWidthPx": 1080,
+       "screenHeightPx": 2400,
+       "nativePlatform": "arm64-v8a,armeabi-v7a,armeabi",
+       "screenDensityDpi": 420,
+       "glEsVersion": 196610,
+       "cpuModel": "SM7125",
+       "cpuMake": "Qualcomm",
+       "ramMb": 5632
+      }
+     }
+    }
+   ]
+  },
+  {
+   "reviewId": "gp:AOqpTO3ns9dL4nu0hTmBARsk8B_9mB3ldAvY03yfUxwchK2eiki0YIXRlO65i_YpCTGCXNkiQ4BdLTB-br1n-v7EqK",
+   "authorName": "User 46",
+   "comments": [
+    {
+     "userComment": {
+      "text": "\tOtherwise the selection of books and articles is excellent and the summaries are well written. Seit dem letzten Update stuerzt die App beim Abspielen der Audio-Zusammenfassung regelmaessig ab. Customer support answered quickly but the problem is still not fixed after reinstalling the app. The offline mode also lost all my downloaded summaries twice this month, which is very frustrating on flights.",
+      "lastModified": {
+       "seconds": "1765186000",
+       "nanos": 123000000
+      },
+      "starRating": 5,
+      "reviewerLanguage": "en",
+      "device": "OP5154L1",
+      "androidOsVersion": 35,
+      "appVersionCode": 51200,
+      "appVersionName": "5.12.0",
+      "thumbsUpCount": 5,
+      "thumbsDownCount": 0,
+      "deviceMetadata": {
+       "productName": "OnePlus Nord (OP5154L1)",
+       "manufacturer": "OnePlus",
+       "deviceClass": "phone",
+       "screenWidthPx": 1080,
+       "screenHeightPx": 2400,
+       "nativePlatform": "arm64-v8a,armeabi-v7a,armeabi",
+       "screenDensityDpi": 420,
+       "glEsVersion": 196610,
+       "cpuModel": "SM7125",
+       "cpuMake": "Qualcomm",
+       "ramMb": 5632
+      }
+     }
+    }
+   ]
+  },
+  {
+   "reviewId": "gp:AOqpTOBPfx4fEZ6Ma8xnpUFPg9mZuGbOe3pBVjPyfBF8TvLfU-LrHHtTNQ_dos4YCwtRgF_4l_YXsp7jUIT5lhu6Aw",
+   "authorName": "User 47",
+   "comments": [
+    {
+     "userComment": {
+      "text": "\tI have been a subscriber for three years and generally like the content a lot. The offline mode also lost all my downloaded summaries twice this month, which is very frustrating on flights. Seit dem letzten Update stuerzt die App beim Abspielen der Audio-Zusammenfassung regelmaessig ab.",
+      "lastModified": {
+       "seconds": "1765177000",
+       "nanos": 123000000
+      },
+      "starRating": 4,
+      "reviewerLanguage": "en",
+      "device": "a52q",
+      "androidOsVersion": 33,
+      "appVersionCode": 51101,
+      "appVersionName": "5.11.1",
+      "thumbsUpCount": 2,
+      "thumbsDownCount": 0,
+      "deviceMetadata": {
+       "productName": "Galaxy A52 (a52q)",
+       "manufacturer": "Samsung",
+       "deviceClass": "phone",
+       "screenWidthPx": 1080,
+       "screenHeightPx": 2400,
+       "nativePlatform": "arm64-v8a,armeabi-v7a,armeabi",
+       "screenDensityDpi": 420,
+       "glEsVersion": 196610,
+       "cpuModel": "SM7125",
+       "cpuMake": "Qualcomm",
+       "ramMb": 5632
+      }
+     }
+    }
+   ]
+  },
+  {
+   "reviewId": "gp:AOqpTO-Tkp0pOMIFQWEZN_YMEx_gGucJBa_K7Hu1vHiFJmJbMMdxYYfW1Nt62NVXzrU4topv03pebwgu55yAEkCRmA",
+   "authorName": "User 48",
+   "comments": [
+    {
+     "userComment": {
+      "text": "\tPlease bring back the option to change the font size in the reader, the new default is too small for me. The offline mode also lost all my downloaded summaries twice this month, which is very frustrating on flights.",
+      "lastModified": {
+       "seconds": "1765168000",
+       "nanos": 123000000
+      },
+      "starRating": 1,
+      "reviewerLanguage": "fr",
+      "device": "oriole",
+      "androidOsVersion": 35,
+      "appVersionCode": 51102,
+      "appVersionName": "5.11.2",
+      "thumbsUpCount": 1,
+      "thumbsDownCount": 0,
+      "deviceMetadata": {
+       "productName": "Pixel 6 (oriole)",
+       "manufacturer": "Google",
+       "deviceClass": "phone",
+       "screenWidthPx": 1080,
+       "screenHeightPx": 2400,
+       "nativePlatform": "arm64-v8a,armeabi-v7a,armeabi",
+       "screenDensityDpi": 420,
+       "glEsVersion": 196610,
+       "cpuModel": "SM7125",
+       "cpuMake": "Qualcomm",
+       "ramMb": 5632
+      }
+     }
+    }
+   ]
+  },
+  {
+   "reviewId": "gp:AOqpTOTME6tTRhufdgmLzbJp9W_MmEwKHqs31PdBwGnFoTpcTGy5Lc3lySQrK8GzhKz3QR9Z_yZffJi3pLO02usYps",
+   "authorName": "User 49",
+   "comments": [
+    {
+     "userComment": {
+      "text": "\tSuper App, sehr hilfreich.",
+      "lastModified": {
+       "seconds": "1765159000",
+       "nanos": 123000000
+      },
+      "starRating": 1,
+      "reviewerLanguage": "es",
+      "device": "oriole",
+      "androidOsVersion": 34,
+      "appVersionCode": 51102,
+      "appVersionName": "5.11.2",
+      "thumbsUpCount": 4,
+      "thumbsDownCount": 0,
+      "deviceMetadata": {
+       "productName": "Pixel 6 (oriole)",
+       "manufacturer": "Google",
+       "deviceClass": "phone",
+       "screenWidthPx": 1080,
+       "screenHeightPx": 2400,
+       "nativePlatform": "arm64-v8a,armeabi-v7a,armeabi",
+       "screenDensityDpi": 420,
+       "glEsVersion": 196610,
+       "cpuModel": "SM7125",
+       "cpuMake": "Qualcomm",
+       "ramMb": 5632
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "tokenPagination": {}
+}

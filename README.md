@@ -151,6 +151,71 @@ play-store-mcp --read-only
 export PLAY_STORE_MCP_READ_ONLY=1
 ```
 
+### Triage Preset (read-only, low token)
+
+For a bot that reads feedback and vitals on a schedule. `--preset triage`
+starts a separate server with four read tools and compact output; no tool that
+replies, edits, uploads or changes a release is registered. It implies
+`--read-only` and does not use code mode.
+
+```bash
+play-store-mcp --preset triage
+# or
+export PLAY_STORE_MCP_PRESET=triage
+```
+
+| Tool | Returns |
+| --- | --- |
+| `reviews(package, since, stars, version, lang, limit=50, max_chars=300)` | Reviews from the last 7 days. One row per review: `id, stars, date, lang, ver, vc, device, sdk, replied, text` (text trimmed to `max_chars`). `since` is `YYYY-MM-DD`, `stars` a list like `[1,2]`, `version` a version name or code, `lang` a prefix like `de` |
+| `review(package, review_id)` | One review, full text, plus `reply` and `replyDate` when it has a developer reply. `reviews` and `review` need the *Reply to reviews* permission (see below) |
+| `vitals(package, versions=5)` | Crash and ANR rate (28-day user-weighted, and user-perceived) for the latest day with data, overall and for the top versions by users. Values are the Reporting API decimals |
+| `releases(package, track="production")` | Releases on a track: name, review state, active version codes |
+
+Results are compact JSON strings: a `cols` header and `rows` arrays, no output
+schema and no raw API JSON. Size on mocked responses (`tests/preset_size.py`,
+tokens estimated as bytes / 4):
+
+| | Tools | `tools/list` | 50-review list |
+| --- | --- | --- | --- |
+| Full server, `CODE_MODE=0` | 118 | 86,042 B (~21.5k tok) | 59,444 B (~14.9k tok) |
+| Full server, code mode (default) | 3 | 2,387 B (~0.6k tok) | 59,444 B (~14.9k tok), plus `search`/`get_schema` calls |
+| `--preset triage` | 4 | 1,717 B (~0.4k tok) | 15,685 B (~3.9k tok) |
+
+About 30% of the triage review list is review IDs, which `review()` needs.
+
+**Key from the macOS Keychain.** `GOOGLE_PLAY_STORE_CREDENTIALS` takes the key
+JSON itself or a file path. [`examples/triage-keychain.sh`](examples/triage-keychain.sh)
+reads the key with `security find-generic-password -w` and passes it to the
+server in that variable only (not on disk, not in `argv`). Use it as the stdio
+command of the MCP client:
+
+```bash
+PLAY_KEYCHAIN_SERVICE=<service> PLAY_KEYCHAIN_ACCOUNT=<account> examples/triage-keychain.sh
+```
+
+The key is resolved once at startup and reused for both APIs, so a one-shot
+path such as `/dev/fd/N` also works.
+
+**Play Console permissions.** With only *View app information (read-only)*,
+use `vitals`. `reviews` and `review` need *Reply to reviews* as well.
+
+- Reviews (`reviews.list`, `reviews.get`): the `reviews` and `review` tools
+  need the *Reply to reviews* permission. Google's reviews guide says "If
+  you're using a service account, enable the 'Reply to reviews' permission
+  within this account"
+  ([Reply to reviews](https://developers.google.com/android-publisher/reply-to-reviews)).
+  It names no read-only permission for the reviews API. The permission also
+  allows replies through the API in general; the preset itself never calls
+  the reply endpoint. The same page
+  says the API returns only reviews with text that were created or modified in
+  the last week, and allows 200 `GET` requests per hour.
+- Vitals (Reporting API `vitals.crashrate`, `vitals.anrrate`): "the calling
+  user needs the *View app information (read-only)* permission for the app"
+  ([crashrate](https://developers.google.com/play/developer/reporting/reference/rest/v1beta1/vitals.crashrate),
+  [anrrate](https://developers.google.com/play/developer/reporting/reference/rest/v1beta1/vitals.anrrate)).
+  The Google Play Developer Reporting API must also be enabled in the service
+  account's Cloud project.
+
 ### Code Mode (Experimental, enabled by default)
 
 By default the tools are served as three meta-tools (`search`/`get_schema`/
@@ -345,6 +410,7 @@ Add to `.kiro/settings/mcp.json`:
 | `PLAY_STORE_MCP_ADMIN_TOKEN` | Require `Authorization: Bearer <token>` on the `/credentials` endpoint (for deployments behind a reverse proxy) | No |
 | `PLAY_STORE_MCP_READ_ONLY` | Disable all write operations (deploy, promote, rollout, reply, listing/tester updates) | No (default: off) |
 | `PLAY_STORE_MCP_DOWNLOAD_DIR` | Directory that APK/AAB downloads are confined to (path-traversal / arbitrary-write protection). Downloads are always confined; defaults to the working directory when unset | No (defaults to cwd); **recommended** for network/hosted deployments — the server warns if unset |
+| `PLAY_STORE_MCP_PRESET` | `triage`: serve only the read-only triage tools with compact output (see [Triage Preset](#triage-preset-read-only-low-token)) | No (default: off) |
 | `CODE_MODE` | Set to `0` to opt out of the code-mode transform and use the classic tool list | No (default: on) |
 | `PLAY_STORE_MCP_CHANGES_IN_REVIEW` | What an edit-based commit does when the app has a change in review. `cancel` (the default, Google's behavior): the commit cancels any change already in review and submits everything. With the default, a deploy or listing update while a release is in review cancels that review. `error` opts in to refusing instead: while any change is in review, every edit-based commit fails with `CHANGES_ALREADY_IN_REVIEW`, including `halt_release` and `update_rollout` on another track. Case-insensitive; an unrecognized value is treated as `error` with a warning. Server-wide: set in the server's environment (restart the server with the new value to change it), not per call | No (default: `cancel`) |
 | `PLAY_STORE_MCP_FAILURE_LOG` | Set to `1` to record failed tool calls to a JSON-lines file (see [Tool-Failure Log](#tool-failure-log)) | No (default: off) |

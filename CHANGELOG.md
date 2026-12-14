@@ -11,6 +11,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+- Logged exception tracebacks no longer show local variables. A frame that
+  handles credentials can hold the service account key.
+
+### Changed
+- The triage preset no longer builds the full 118-tool server or logs the
+  code-mode line. Under a preset the default log level is `WARNING` and the
+  fastmcp banner is off; set `PLAY_STORE_MCP_LOG_LEVEL` to see more.
+- `PLAY_STORE_MCP_PRESET` and `--preset` ignore case. An unknown preset name
+  stops the server with an error instead of starting the full server.
+
 ### Added
 - `--preset triage` / `PLAY_STORE_MCP_PRESET=triage`: a read-only server with
   four tools (`reviews`, `review`, `vitals`, `releases`), short descriptions,

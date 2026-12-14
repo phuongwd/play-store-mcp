@@ -405,12 +405,12 @@ Add to `.kiro/settings/mcp.json`:
 | --- | --- | --- |
 | `GOOGLE_APPLICATION_CREDENTIALS` | Path to service account JSON key | Yes (or use per-request credentials) |
 | `GOOGLE_PLAY_STORE_CREDENTIALS` | Inline JSON credentials string | Alternative to file path |
-| `PLAY_STORE_MCP_LOG_LEVEL` | Log level (DEBUG, INFO, WARNING, ERROR) | No (default: INFO) |
+| `PLAY_STORE_MCP_LOG_LEVEL` | Log level (DEBUG, INFO, WARNING, ERROR) | No (default: INFO; WARNING under a preset) |
 | `PLAY_STORE_MCP_DISABLE_DNS_REBINDING` | Disable DNS rebinding protection (for cloud/reverse-proxy deployments) | No |
 | `PLAY_STORE_MCP_ADMIN_TOKEN` | Require `Authorization: Bearer <token>` on the `/credentials` endpoint (for deployments behind a reverse proxy) | No |
 | `PLAY_STORE_MCP_READ_ONLY` | Disable all write operations (deploy, promote, rollout, reply, listing/tester updates) | No (default: off) |
 | `PLAY_STORE_MCP_DOWNLOAD_DIR` | Directory that APK/AAB downloads are confined to (path-traversal / arbitrary-write protection). Downloads are always confined; defaults to the working directory when unset | No (defaults to cwd); **recommended** for network/hosted deployments — the server warns if unset |
-| `PLAY_STORE_MCP_PRESET` | `triage`: serve only the read-only triage tools with compact output (see [Triage Preset](#triage-preset-read-only-low-token)) | No (default: off) |
+| `PLAY_STORE_MCP_PRESET` | `triage` (any case): serve only the read-only triage tools with compact output (see [Triage Preset](#triage-preset-read-only-low-token)). An unknown value stops the server with an error | No (default: off) |
 | `CODE_MODE` | Set to `0` to opt out of the code-mode transform and use the classic tool list | No (default: on) |
 | `PLAY_STORE_MCP_CHANGES_IN_REVIEW` | What an edit-based commit does when the app has a change in review. `cancel` (the default, Google's behavior): the commit cancels any change already in review and submits everything. With the default, a deploy or listing update while a release is in review cancels that review. `error` opts in to refusing instead: while any change is in review, every edit-based commit fails with `CHANGES_ALREADY_IN_REVIEW`, including `halt_release` and `update_rollout` on another track. Case-insensitive; an unrecognized value is treated as `error` with a warning. Server-wide: set in the server's environment (restart the server with the new value to change it), not per call | No (default: `cancel`) |
 | `PLAY_STORE_MCP_FAILURE_LOG` | Set to `1` to record failed tool calls to a JSON-lines file (see [Tool-Failure Log](#tool-failure-log)) | No (default: off) |

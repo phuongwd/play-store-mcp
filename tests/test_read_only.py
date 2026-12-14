@@ -7,6 +7,7 @@ from unittest.mock import MagicMock
 import pytest
 
 import play_store_mcp.server as server
+from play_store_mcp import runtime
 
 # ---------------------------------------------------------------------------
 # Core: env parsing, guard helper, setter
@@ -30,12 +31,12 @@ import play_store_mcp.server as server
 )
 def test_env_read_only_parsing(monkeypatch, value, expected):
     monkeypatch.setenv("PLAY_STORE_MCP_READ_ONLY", value)
-    assert server._env_read_only() is expected
+    assert runtime.env_read_only() is expected
 
 
 def test_env_read_only_unset(monkeypatch):
     monkeypatch.delenv("PLAY_STORE_MCP_READ_ONLY", raising=False)
-    assert server._env_read_only() is False
+    assert runtime.env_read_only() is False
 
 
 def test_read_only_block_returns_none_when_disabled(monkeypatch):

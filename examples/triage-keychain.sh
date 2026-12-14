@@ -6,8 +6,10 @@
 # would show it). Point an MCP client's stdio command at this script.
 #
 # Keychain item: PLAY_KEYCHAIN_SERVICE / PLAY_KEYCHAIN_ACCOUNT, store the key
-# JSON as the password, e.g.:
-#   security add-generic-password -s <service> -a <account> -w "$(cat key.json)"
+# JSON as the password. Put -w last with no value, so `security` prompts for
+# the password instead of taking it on argv, where `ps` would show it. The
+# prompt reads one line, so paste the key as compact JSON (`jq -c . key.json`):
+#   security add-generic-password -s <service> -a <account> -w
 set -eu
 
 : "${PLAY_KEYCHAIN_SERVICE:?set PLAY_KEYCHAIN_SERVICE to the Keychain item service}"

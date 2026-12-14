@@ -18,7 +18,7 @@ from typing import TYPE_CHECKING, Any
 
 from fastmcp import FastMCP
 
-from play_store_mcp.server import get_client_from_context, lifespan
+from play_store_mcp.runtime import get_client_from_context, lifespan
 
 if TYPE_CHECKING:
     from play_store_mcp.models import Review
